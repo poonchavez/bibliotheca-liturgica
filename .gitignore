@@ -3,3 +3,7 @@ dist/
 _site/
 .jekyll-cache/
 .sass-cache/
+/liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.aux
+/liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.log
+/liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.pdf
+/liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.synctex.gz

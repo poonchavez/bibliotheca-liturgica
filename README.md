@@ -24,6 +24,14 @@ xelatex liturgia/benediction/benediction-english/benediction-english.tex
 
 Replace `english` with `latin` or `chinese` for the other editions. The English and Latin sources request Palatino; the Chinese source requests Songti TC. The `lettrine` package source used by these documents is in `texmf/tex/latex/lettrine/`.
 
+The Latin Novus Ordo Mass source and its `liturg` and Babel Latin support files are in `liturgia/sancta-missa/novus-ordo/novus-ordo-latin/`. Build it from the repository root with:
+
+```sh
+xelatex liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.tex
+```
+
+Copy the generated PDF to `documents/sancta-missa/novus-ordo/novus-ordo-latin.pdf` for publication. The shared `lettrine` package remains in `texmf/tex/latex/lettrine/`.
+
 ## Jekyll collection
 
 The `_documents/` directory is configured as a Jekyll collection named `documents`. The same records provide the titles, languages, descriptions, ordering, and PDF paths used on the homepage.

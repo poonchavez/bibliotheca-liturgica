@@ -9,3 +9,5 @@ xelatex liturgia/benediction/benediction-english/benediction-english.tex
 ```
 
 Replace `english` with `latin` or `chinese` to compile another edition. The English and Latin sources use Palatino; the Chinese source uses Songti TC. The `lettrine` package source used by these documents is in `texmf/tex/latex/lettrine/`.
+
+Sancta Missa TeX sources, including the Latin Novus Ordo, are documented in `../sancta-missa/README.md`.

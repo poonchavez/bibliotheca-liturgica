@@ -1,0 +1,426 @@
+% !TeX program = xelatex
+\documentclass[11pt,a5paper]{book}
+
+\makeatletter
+\def\input@path{{./texmf/tex/latex/liturg/}{./texmf/tex/generic/babel/}{liturgia/sancta-missa/novus-ordo/novus-ordo-latin/texmf/tex/latex/liturg/}{liturgia/sancta-missa/novus-ordo/novus-ordo-latin/texmf/tex/generic/babel/}{texmf/tex/latex/lettrine/}{../../../../texmf/tex/latex/lettrine/}}
+\makeatother
+
+\usepackage[margin=1.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Palatino}
+\newfontfamily\crossfont{Arial Unicode MS}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{lettrine}
+\usepackage{liturg}
+\usepackage{eso-pic}
+
+\definecolor{rubricred}{RGB}{165, 28, 36}
+\definecolor{covergold}{RGB}{224, 194, 132}
+\newcommand{\redcross}{\textcolor{rubricred}{{\crossfont ✠}}}
+\newcommand{\rubric}[1]{\textcolor{rubricred}{\itshape #1}}
+\newcommand{\versicle}{\textcolor{rubricred}{\textbf{V.}}\hspace{0.35em}}
+\renewcommand{\response}{\textcolor{rubricred}{\textbf{R.}}\hspace{0.35em}}
+\newcommand{\drop}[2]{\lettrine[lines=2,findent=0.2em,nindent=0pt]{\color{rubricred}#1}{#2}}
+\newcommand{\litheading}[1]{%
+  \vspace{0.55\baselineskip}%
+  \noindent\textbf{\color{rubricred}\MakeUppercase{#1}}\par\nopagebreak\vspace{0.2\baselineskip}%
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3\baselineskip}
+\setlength{\columnsep}{1.4em}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\columnseprulecolor}{\color{rubricred!40}}
+
+\begin{document}
+\pagestyle{empty}
+\pagecolor{white}
+\color{rubricred}
+\thispagestyle{empty}
+\AddToShipoutPictureFG*{%
+  \setlength{\unitlength}{1mm}%
+  \setlength{\fboxrule}{0.8pt}%
+  \AtPageLowerLeft{\put(13,13){\color{rubricred}\framebox(122,184){}}}%
+}
+\begin{center}
+  \vspace*{\fill}
+  {\color{rubricred}\rule{0.72\linewidth}{0.6pt}}\par
+  \vspace{1.2cm}
+  {\fontsize{34}{40}\selectfont\color{rubricred}{\crossfont ✠}}\par
+  \vspace{0.9cm}
+  {\Large\scshape MISSALE ROMANUM}\par
+  \vspace{0.65cm}
+  {\fontsize{28}{34}\selectfont\bfseries ORDO MISSÆ}\par
+  \vspace{0.45cm}
+  {\large NOVUS ORDO}\par
+  \vspace{0.18cm}
+  {\small RITUS ROMANUS}\par
+  \vspace{0.9cm}
+  {\color{covergold}\rule{0.38\linewidth}{0.5pt}}\par
+  \vspace{0.9cm}
+  {\large TEXTUS LATINUS}\par
+  \vspace{0.25cm}
+  {\small\scshape AD USUM PRIVATUM}\par
+  \vspace{0.4cm}
+  {\footnotesize Textus Ordinarii; lectiones et orationes propriæ diei hic non continentur.}\par
+  \vspace{1.2cm}
+  {\color{rubricred}\rule{0.72\linewidth}{0.6pt}}\par
+  \vspace*{\fill}
+\end{center}
+\clearpage
+\pagecolor{white}
+\color{black}
+
+\begin{center}
+  \vspace*{0.45cm}
+  {\Large\bfseries\color{rubricred} ABOUT THIS BOOK}\par
+  \vspace{0.25cm}
+  {\color{covergold}\rule{0.38\linewidth}{0.5pt}}\par
+  \vspace{0.55cm}
+  \begin{minipage}{0.86\textwidth}
+    \normalsize\setlength{\parskip}{0.5\baselineskip}
+    This book presents the ordinary of the Roman Mass in Latin according to the Novus Ordo, the postconciliar form of the Roman Rite. It follows the celebration from the introductory rites through the Liturgy of the Word and the Liturgy of the Eucharist to the concluding rites.
+
+    The text includes the people’s responses, the principal prayers and acclamations, and practical rubrics describing the actions and postures of the celebrant and ministers. Eucharistic Prayers I and II are provided.
+
+    The readings, chants, and prayers proper to a particular day are not included. These vary with the liturgical calendar and are supplied from the appropriate lectionary and missal.
+
+    This volume is prepared for private use as a personal reference for following, reading, and studying the order of Mass. It is not an official liturgical book and is not intended to be used in public celebrations of the Mass. It does not replace the Roman Missal or Lectionary approved for use by the competent ecclesiastical authority. The text is provided for personal use and study, not for commercial publication or sale.
+
+    \par\vspace{0.32cm}
+    \noindent\makebox[\linewidth]{\color{covergold}\rule{0.86\linewidth}{0.4pt}}\par
+    \vspace{0.32cm}
+    {\centering
+      {\normalsize\textbf{\textit{Chavez Cyrillus Mariae Poon}}\par}
+      \vspace{0.12cm}
+      {\small Norwich, Norfolk, United Kingdom\par}
+      \vspace{0.08cm}
+      {\small January MMXXVII\par}
+    }
+  \end{minipage}\par
+\end{center}
+\clearpage
+\begin{center}
+  {\Large\bfseries\color{rubricred} ORDO MISSÆ}\par
+  \vspace{0.2cm}
+  {\small NOVUS ORDO MISSÆ — RITUS ROMANUS}\par
+  \vspace{0.2cm}
+  {\footnotesize Textus Ordinarii; lectiones et orationes propriæ diei hic non continentur.}
+\end{center}
+
+\begin{multicols}{2}
+\litheading{Ritus initiales}
+\rubric{Sacerdos cum ministris ad altare accedit, illud osculatur et, si opportunum est, incensat. Omnes signant se signo crucis.}\\[0.15\baselineskip]
+\versicle In nómine Patris, \redcross{} et Fílii, et Spíritus Sancti.\\[0.15\baselineskip]
+\response Amen.\\[0.15\baselineskip]
+\versicle Dóminus vobíscum.\\[0.15\baselineskip]
+\response Et cum spíritu tuo.
+
+\litheading{Confiteor}
+\rubric{Fit actus pænitentialis.}\\[0.15\baselineskip]
+\versicle Fratres, agnoscámus peccáta nostra, ut apti simus ad sacra mystéria celebránda.
+
+Confíteor Deo omnipoténti et vobis, fratres, quia peccávi nimis cogitatióne, verbo, ópere et omissióne: \rubric{et, percutientes sibi pectus, dicunt:} mea culpa, mea culpa, mea máxima culpa. Ideo precor beátam Maríam semper Vírginem, omnes Angelos et Sanctos, et vos, fratres, oráre pro me ad Dóminum Deum nostrum.
+
+\rubric{Sacerdos absolutionem pronuntiat; populus respondet:}\\[0.15\baselineskip]
+\versicle Misereátur nostri omnípotens Deus et, dimissis peccátis nostris, perdúcat nos ad vitam ætérnam.
+\response Amen.
+
+\litheading{Kyrie}
+\rubric{Deinde cantatur vel dicitur:}\\[0.15\baselineskip]
+\versicle Kýrie, eléison.\\[0.15\baselineskip]
+\response Kýrie, eléison.\\[0.15\baselineskip]
+\versicle Christe, eléison.\\[0.15\baselineskip]
+\response Christe, eléison.\\[0.15\baselineskip]
+\versicle Kýrie, eléison.\\[0.15\baselineskip]
+\response Kýrie, eléison.
+
+\litheading{Gloria}
+\rubric{Dicitur diebus dominicis et festis, extra tempora Adventus et Quadragesimæ, nisi aliter statuatur.}\\[0.15\baselineskip]
+Glória in excélsis Deo et in terra pax homínibus bonæ voluntátis. Laudámus te, benedícimus te, adorámus te, glorificámus te, grátias ágimus tibi propter magnam glóriam tuam, Dómine Deus, Rex cæléstis, Deus Pater omnípotens.\\[0.15\baselineskip]
+Dómine Fili Unigénite, Iesu Christe, Dómine Deus, Agnus Dei, Fílius Patris, qui tollis peccáta mundi, miserére nobis; qui tollis peccáta mundi, súscipe deprecatiónem nostram. Qui sedes ad déxteram Patris, miserére nobis.\\[0.15\baselineskip]
+Quóniam tu solus Sanctus, tu solus Dóminus, tu solus Altíssimus, Iesu Christe, cum Sancto Spíritu: in glória Dei Patris. Amen.
+
+\litheading{Collecta}
+\rubric{Sacerdos, manibus iunctis, dicit:}\\[0.15\baselineskip]
+Orémus.\\[0.15\baselineskip]
+\rubric{Manibus extensis, profert orationem propriam diei; ad eius conclusionem populus respondet:}\\[0.15\baselineskip]
+\response Amen.
+
+\litheading{Liturgia verbi}
+\rubric{Lector e ambone lectionem e Lectionario diei proclamat. Ad finem lectionis dicit: Verbum Dómini; populus respondet: Deo grátias. Post primam lectionem psalmus responsorius cantatur vel recitatur. Diebus dominicis et festis habetur lectio secunda; deinde cantatur Allelúia vel alius cantus ante Evangelium.}
+
+\litheading{Evangelium}
+\rubric{Diaconus, vel sacerdos, ad ambonem procedit. Si incensum adhibetur, librum incensat. Sacerdos secreto dicit:}\\[0.15\baselineskip]
+Munda cor meum ac lábia mea, omnípotens Deus, ut sanctum Evangélium tuum digne váleam nuntiáre.\\[0.15\baselineskip]
+\versicle Dóminus vobíscum.\\[0.15\baselineskip]
+\response Et cum spíritu tuo.\\[0.15\baselineskip]
+\versicle Léctio sancti Evangélii secúndum \markup{N.}\\[0.15\baselineskip]
+\rubric{Sacerdos librum signat; sacerdos et fideles seipsos in fronte, ore et pectore signant:}\\[0.15\baselineskip]
+\response Glória tibi, Dómine.
+
+\rubric{Post Evangelium:}\\[0.15\baselineskip]
+\versicle Verbum Dómini.\\[0.15\baselineskip]
+\response Laus tibi, Christe.
+
+\rubric{Sacerdos librum osculatur, dicens secreto:}\\[0.15\baselineskip]
+Per evangélica dicta deleántur nostra delícta.
+
+\litheading{Homilia et professio fidei}
+\rubric{Homilia habetur. Deinde diebus dominicis et sollemnitatibus profertur Symbolum.}\\[0.15\baselineskip]
+
+Credo in unum Deum, Patrem omnipoténtem, factórem cæli et terræ, visibílium ómnium et invisibílium.\\[0.15\baselineskip]
+Et in unum Dóminum Iesum Christum, Fílium Dei Unigénitum, et ex Patre natum ante ómnia sǽcula. Deum de Deo, lumen de lúmine, Deum verum de Deo vero, génitum, non factum, consubstantiálem Patri: per quem ómnia facta sunt. Qui propter nos hómines et propter nostram salútem descéndit de cælis. \rubric{Ad verba quæ sequuntur, usque ad et homo factus est, omnes inclinant.} Et incarnátus est de Spíritu Sancto ex María Vírgine, et homo factus est. Crucifíxus étiam pro nobis sub Póntio Piláto; passus et sepúltus est, et resurréxit tértia die, secúndum Scriptúras, et ascéndit in cælum, sedet ad déxteram Patris. Et íterum ventúrus est cum glória, iudicáre vivos et mórtuos, cuius regni non erit finis.\\[0.15\baselineskip]
+Et in Spíritum Sanctum, Dóminum et vivificántem: qui ex Patre Filióque procédit. Qui cum Patre et Fílio simul adorátur et conglorificátur: qui locútus est per prophétas. Et unam, sanctam, cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum, et vitam ventúri sǽculi. Amen.
+
+\litheading{Oratio universalis}
+\rubric{Intentiones proponuntur; populus ad singulas respondet, exempli gratia:}\\[0.15\baselineskip]
+\response Te rogámus, áudi nos.
+
+\litheading{Liturgia eucharistica}
+\rubric{Panis et vinum ad altare afferuntur. Sacerdos patenam cum pane accipit, eamque aliquantulum elevans dicit:}\\[0.15\baselineskip]
+\versicle Benedíctus es, Dómine, Deus univérsi, quia de tua largitáte accépimus panem, quem tibi offérimus, fructum terræ et óperis mánuum hóminum: ex quo nobis fiet panis vitæ.\\[0.15\baselineskip]
+\response Benedíctus Deus in sǽcula.
+
+\rubric{Diaconus, vel sacerdos, vinum et parum aquæ in calicem infundit. Sacerdos secreto dicit:}\\[0.15\baselineskip]
+Per huius aquæ et vini mystérium eius efficiámur divinitátis consórtes, qui humanitátis nostræ fíeri dignátus est párticeps.
+
+\rubric{Sacerdos calicem accipit, eumque aliquantulum elevans dicit:}\\[0.15\baselineskip]
+\versicle Benedíctus es, Dómine, Deus univérsi, quia de tua largitáte accépimus vinum, quod tibi offérimus, fructum vitis et óperis mánuum hóminum: ex quo nobis fiet potus spiritális.\\[0.15\baselineskip]
+\response Benedíctus Deus in sǽcula.
+
+\rubric{Sacerdos secreto dicit:}\\[0.15\baselineskip]
+In spíritu humilitátis et in ánimo contríto suscipiámur a te, Dómine; et sic fiat sacrifícium nostrum in conspéctu tuo hódie, ut pláceat tibi, Dómine Deus.
+
+\rubric{Sacerdos ad latus altaris manus lavat, dicens secreto:}\\[0.15\baselineskip]
+Lava me, Dómine, ab iniquitáte mea, et a peccáto meo munda me.
+
+\rubric{Sacerdos ad populum conversus dicit:}\\[0.15\baselineskip]
+\versicle Oráte, fratres, ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.\\[0.15\baselineskip]
+\response Suscípiat Dóminus sacrifícium de mánibus tuis ad laudem et glóriam nóminis sui, ad utilitátem quoque nostram totiúsque Ecclésiæ suæ sanctæ.
+
+\rubric{Sacerdos dicit super oblata propriam orationem; ad conclusionem:}\\[0.15\baselineskip]
+\response Amen.
+
+\litheading{Prex eucharistica}
+\versicle Dóminus vobíscum.\\[0.15\baselineskip]
+\response Et cum spíritu tuo.\\[0.15\baselineskip]
+\versicle Sursum corda.\\[0.15\baselineskip]
+\response Habémus ad Dóminum.\\[0.15\baselineskip]
+\versicle Grátias agámus Dómino Deo nostro.\\[0.15\baselineskip]
+\response Dignum et iustum est.\\[0.15\baselineskip]
+\rubric{Sacerdos manibus extensis præfationem propriam diei profert.}
+
+\litheading{Sanctus}
+Sanctus, Sanctus, Sanctus Dóminus Deus Sábaoth. Pleni sunt cæli et terra glória tua. Hosánna in excélsis. Benedíctus qui venit in nómine Dómini. Hosánna in excélsis.
+
+\litheading{Canon Romanus}
+\rubric{Sacerdos, manibus extensis, dicit:}
+\drop{T}e ígitur, clementíssime Pater, per Iesum Christum, Fílium tuum, Dóminum nostrum, súpplices rogámus ac pétimus,
+\rubric{Iungit manus et dicit:}
+uti accépta hábeas
+\rubric{Signat semel super panem et calicem simul, dicens:}
+et benedícas \redcross{} hæc dona, hæc múnera, hæc sancta sacrifícia illibáta,
+\rubric{Extensis manibus prosequitur:}
+in primis, quæ tibi offérimus pro Ecclésia tua sancta cathólica: quam pacificáre, custodíre, adunáre et régere dignéris toto orbe terrárum: una cum fámulo tuo Papa nostro Leone, et Antístite nostro \markup{N.}, et ómnibus orthodoxis atque cathólicæ et apostólicæ fídei cultóribus.
+
+\rubric{Commemoratio pro vivis.}
+Meménto, Dómine, famulórum famularúmque tuárum \markup{N.} et \markup{N.}.
+\rubric{Iungit manus et orat aliquantulum pro iis quos commemorare intendit. Deinde, manibus extensis, prosequitur:}
+Et ómnium circumstántium, quorum tibi fides cógnita est et nota devótio, pro quibus tibi offérimus: vel qui tibi ófferunt hoc sacrifícium laudis, pro se suísque ómnibus: pro redemptióne animárum suárum, pro spe salútis et incolumitátis suæ: tibíque reddunt vota sua ætérno Deo, vivo et vero.
+
+Communicántes, et memóriam venerántes, in primis gloriósæ semper Vírginis Maríæ, Genetrícis Dei et Dómini nostri Iesu Christi: sed et beáti Ioseph, eiúsdem Vírginis Sponsi, et beatórum Apostolórum ac Mártyrum tuórum, Petri et Pauli, Andréæ, Iacóbi, Ioánnis, Thomæ, Iacóbi, Philíppi, Bartholomæi, Matthæi, Simónis et Thaddæi: Lini, Cleti, Cleméntis, Xysti, Cornélii, Cypriáni, Lauréntii, Chrysógoni, Ioánnis et Pauli, Cosmæ et Damiáni et ómnium Sanctórum tuórum; quorum méritis precibúsque concédas, ut in ómnibus protectiónis tuæ muniámur auxílio. Per Christum Dóminum nostrum. Amen.
+
+\rubric{Manibus extensis, prosequitur:}
+Hanc ígitur oblatiónem servitútis nostræ, sed et cunctæ famíliæ tuæ, quǽsumus, Dómine, ut placátus accípias: diésque nostros in tua pace dispónas, atque ab ætérna damnatióne nos éripi et in electórum tuórum iúbeas grege numerári.
+\rubric{Iungit manus.}
+Per Christum Dóminum nostrum. Amen.
+
+\rubric{Tenens manus expansas super oblata, dicit:}
+Quam oblatiónem tu, Deus, in ómnibus, quǽsumus, benedíctam, adscríptam, ratam, rationábilem, acceptabilémque fácere dignéris: ut nobis Corpus et Sanguis fiat dilectíssimi Fílii tui, Dómini nostri Iesu Christi.
+\rubric{Iungit manus.}
+
+Qui, prídie quam paterétur,
+\rubric{Accipit panem, eumque parum elevatum super altare tenens, prosequitur:}
+accépit panem in sanctas ac venerábiles manus suas, et elevátis óculis in cælum ad te Deum Patrem suum omnipoténtem, tibi grátias agens benedíxit, fregit, dedítque discípulis suis, dicens:
+
+\rubric{Parum se inclinat:}
+ACCÍPITE ET MANDUCÁTE EX HOC OMNES: HOC EST ENIM CORPUS MEUM, QUOD PRO VOBIS TRADÉTUR.
+\rubric{Hostiam consecratam ostendit populo, reponit super patenam, et genuflexus adorat.}
+
+Símili modo, postquam cenátum est,
+\rubric{Accipit calicem, eumque parum elevatum super altare tenens, prosequitur:}
+accípiens et hunc præclárum cálicem in sanctas ac venerábiles manus suas, item tibi grátias agens benedíxit, dedítque discípulis suis, dicens:
+
+\rubric{Parum se inclinat:}
+ACCÍPITE ET BÍBITE EX EO OMNES: HIC EST ENIM CALIX SÁNGUINIS MEI NOVI ET ÆTÉRNI TESTAMÉNTI, QUI PRO VOBIS ET PRO MULTIS EFFUNDÉTUR IN REMISSIÓNEM PECCATÓRUM. HOC FÁCITE IN MEAM COMMEMORATIÓNEM.
+\rubric{Calicem ostendit populo, deponit super corporale, et genuflexus adorat.}
+
+\rubric{Deinde dicit:}\\
+\versicle Mystérium fídei.\\[0.15\baselineskip]
+\response Mortem tuam annuntiámus, Dómine, et tuam resurrectiónem confitémur, donec vénias.
+
+\rubric{Deinde sacerdos, extensis manibus, dicit:}
+Unde et mémores, Dómine, nos servi tui, sed et plebs tua sancta, eiúsdem Christi, Fílii tui, Dómini nostri, tam beátæ passiónis, necnon et ab ínferis resurrectiónis, sed et in cælos gloriósæ ascensiónis: offérimus præcláræ maiestáti tuæ de tuis donis ac datis hóstiam puram, hóstiam sanctam, hóstiam immaculátam, Panem sanctum vitæ ætérnæ et Cálicem salútis perpétuæ.
+
+Supra quæ propítio ac seréno vultu respícere dignéris: et accépta habére, síc uti accépta habére dignátus es múnera púeri tui iusti Abel, et sacrifícium Patriárchæ nostri Abrahæ, et quod tibi óbtulit summus sacérdos tuus Melchísedech, sanctum sacrifícium, immaculátam hóstiam.
+
+\rubric{Inclinatus, iunctis manibus, prosequitur:}
+Súpplices te rogámus, omnípotens Deus: iube hæc perférri per manus sancti Angeli tui in sublíme altáre tuum, in conspéctu divínæ maiestátis tuæ; ut, quotquot ex hac altáris participatióne sacrosánctum Fílii tui Corpus et Sánguinem sumpsérimus,
+\rubric{Erigit se atque seipsum signat, dicens:}
+omni benedictióne cælésti et grátia repleámur.
+\rubric{Iungit manus.}
+Per Christum Dóminum nostrum. Amen.
+
+\rubric{Commemoratio pro defunctis. Manibus extensis, dicit:}
+Meménto étiam, Dómine, famulórum famularúmque tuárum \markup{N.} et \markup{N.}, qui nos præcessérunt cum signo fídei, et dórmiunt in somno pacis.
+\rubric{Iungit manus et orat aliquantulum pro iis defunctis quos commemorare intendit. Deinde, extensis manibus, prosequitur:}
+Ipsis, Dómine, et ómnibus in Christo quiescéntibus, locum refrigérii, lucis et pacis, ut indúlgeas, deprecámur.
+\rubric{Iungit manus.}
+Per Christum Dóminum nostrum. Amen.
+
+\rubric{Manu dextera percutit sibi pectus, dicens:}
+Nobis quoque peccatóribus fámulis tuis,
+\rubric{Et extensis manibus prosequitur:}
+de multitúdine miseratiónum tuárum sperántibus, partem áliquam et societátem donáre dignéris cum tuis sanctis Apóstolis et Mártyribus: cum Ioánne, Stéphano, Matthía, Bárnaba, Ignátio, Alexándro, Marcellíno, Petro, Felicitáte, Perpétua, Agatha, Lúcia, Agnéte, Cæcilia, Anastásia et ómnibus Sanctis tuis: intra quorum nos consórtium, non æstimátor mériti, sed véniæ, quǽsumus, largítor admítte.
+
+Per Christum Dóminum nostrum.
+\rubric{Et prosequitur:}
+Per quem hæc ómnia, Dómine, semper bona creas, sanctíficas, vivíficas, benedícis, et præstas nobis.
+
+\rubric{Accipit patenam cum hostia et calicem, et utrumque elevans, dicit:}\\
+\versicle Per ipsum, et cum ipso, et in ipso, est tibi Deo Patri omnipoténti, in unitáte Spíritus Sancti, omnis honor et glória per ómnia sǽcula sæculórum.\\[0.15\baselineskip]
+\response Amen.
+
+\litheading{Prex Eucharistica II}
+\rubric{Sacerdos, manibus extensis, dicit:}
+\drop{V}ere Sanctus es, Dómine, fons omnis sanctitátis.
+
+\rubric{Iungit manus, easque expansas super oblata tenens, dicit:}
+Hæc ergo dona, quǽsumus, Spíritus tui rore sanctífica,
+\rubric{Iungit manus et signat semel super panem et calicem simul, dicens:}
+ut nobis Corpus et \redcross{} Sanguis fiant Dómini nostri Iesu Christi.
+\rubric{Iungit manus.}
+
+Qui cum Passióni voluntárie traderétur,
+\rubric{Accipit panem, eumque parum elevatum super altare tenens, prosequitur:}
+accépit panem et grátias agens fregit, dedítque discípulis suis, dicens:
+
+\rubric{Parum se inclinat:}
+ACCÍPITE ET MANDUCÁTE EX HOC OMNES: HOC EST ENIM CORPUS MEUM, QUOD PRO VOBIS TRADÉTUR.
+\rubric{Hostiam consecratam ostendit populo, reponit super patenam, et genuflexus adorat.}
+
+Símili modo, postquam cenátum est,
+\rubric{Accipit calicem, eumque parum elevatum super altare tenens, prosequitur:}
+accípiens et cálicem, íterum grátias agens dedit discípulis suis, dicens:
+
+\rubric{Parum se inclinat:}
+ACCÍPITE ET BÍBITE EX EO OMNES: HIC EST ENIM CALIX SÁNGUINIS MEI NOVI ET ÆTÉRNI TESTAMÉNTI, QUI PRO VOBIS ET PRO MULTIS EFFUNDÉTUR IN REMISSIÓNEM PECCATÓRUM. HOC FÁCITE IN MEAM COMMEMORATIÓNEM.
+\rubric{Calicem ostendit populo, deponit super corporale, et genuflexus adorat.}
+
+\rubric{Deinde dicit:}\\
+\versicle Mystérium fídei.\\[0.15\baselineskip]
+\response Mortem tuam annuntiámus, Dómine, et tuam resurrectiónem confitémur, donec vénias.
+
+\rubric{Deinde sacerdos, extensis manibus, dicit:}
+Mémores ígitur mortis et resurrectiónis eius, tibi, Dómine, panem vitæ et cálicem salútis offérimus, grátias agéntes quia nos dignos habuísti astáre coram te et tibi ministráre.
+
+Et súpplices deprecámur ut Córporis et Sánguinis Christi partícipes a Spíritu Sancto congregémur in unum.
+
+Recordáre, Dómine, Ecclésiæ tuæ toto orbe diffúsæ, ut eam in caritáte perfícias una cum Papa nostro Leone, et Epíscopo nostro \markup{N.} et univérso clero.
+
+Meménto étiam fratrum nostrórum, qui in spe resurrectiónis dormiérunt, omniúmque in tua miseratióne defunctórum, et eos in lumen vultus tui admítte.
+
+Omnium nostrum, quǽsumus, miserére, ut cum beáta Dei Genetríce Vírgine María, beátis Apóstolis et ómnibus Sanctis, qui tibi a sǽculo placuérunt, ætérnæ vitæ mereámur esse consórtes, et te laudémus et glorificémus per Fílium tuum Iesum Christum.
+
+\rubric{Accipit patenam cum hostia et calicem, et utrumque elevans, dicit:}\\
+\versicle Per ipsum, et cum ipso, et in ipso, est tibi Deo Patri omnipoténti, in unitáte Spíritus Sancti, omnis honor et glória per ómnia sǽcula sæculórum.\\[0.15\baselineskip]
+\response Amen.
+
+\litheading{Ritus communionis}
+\rubric{Calice et patena depositis, sacerdos, iunctis manibus, dicit:}
+\versicle Præcéptis salutáribus móniti, et divína institutióne formáti, audémus dícere:
+
+\rubric{Extendit manus et, una cum populo, pergit:}
+Pater noster, qui es in cælis: sanctificétur nomen tuum; advéniat regnum tuum; fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum cotidiánum da nobis hódie; et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris; et ne nos indúcas in tentatiónem; sed líbera nos a malo.
+
+\rubric{Manibus extensis, sacerdos solus prosequitur, dicens:}\\[0.15\baselineskip]
+\versicle Líbera nos, quæsumus, Dómine, ab ómnibus malis, da propítius pacem in diébus nostris, ut, ope misericórdiæ tuæ adiúti, et a peccáto simus semper líberi et ab omni perturbatióne secúri: exspectántes beátam spem et advéntum Salvatóris nostri Iesu Christi.\\
+\rubric{Iungit manus. Populus orationem concludit, acclamans:}\\[0.15\baselineskip]
+\response Quia tuum est regnum, et potéstas, et glória in sǽcula.
+
+\rubric{Deinde sacerdos, manibus extensis, clara voce dicit:}\\[0.15\baselineskip]
+\versicle Dómine Iesu Christe, qui dixísti Apóstolis tuis: Pacem relínquo vobis, pacem meam do vobis: ne respícias peccáta nostra, sed fidem Ecclésiæ tuæ; eámque secúndum voluntátem tuam pacificáre et coadunáre dignéris. Qui vivis et regnas in sǽcula sæculórum.\\
+\rubric{Iungit manus.}\\[0.15\baselineskip]
+\response Amen.\\
+\rubric{Sacerdos ad populum conversus, extendens et iungens manus, subdit:}\\[0.15\baselineskip]
+\versicle Pax Dómini sit semper vobíscum.\\
+\response Et cum spíritu tuo.\\
+\rubric{Deinde, pro opportunitate, diaconus vel sacerdos subiungit:}\\[0.15\baselineskip]
+\versicle Offérte vobis pacem.
+\rubric{Omnes, iuxta locorum consuetudines, pacem, communionem et caritatem sibi invicem significant; sacerdos pacem dat ministro.}
+
+\litheading{Agnus Dei}
+\rubric{Deinde sacerdos hostiam frangit et particulam in calicem immittit, dicens secreto:}\\[0.15\baselineskip]
+Hæc commíxtio Córporis et Sánguinis Dómini nostri Iesu Christi fiat accipiéntibus nobis in vitam ætérnam. Amen.
+
+\rubric{Interim cantatur vel dicitur:}\\[0.15\baselineskip]
+Agnus Dei, qui tollis peccáta mundi: miserére nobis.\\[0.15\baselineskip]
+Agnus Dei, qui tollis peccáta mundi: miserére nobis.\\[0.15\baselineskip]
+Agnus Dei, qui tollis peccáta mundi: dona nobis pacem.
+
+\rubric{Sacerdos deinde, manibus iunctis, dicit secreto:}\\[0.15\baselineskip]
+Dómine Iesu Christe, Fili Dei vivi, qui ex voluntáte Patris, cooperánte Spíritu Sancto, per mortem tuam mundum vivificásti: líbera me per hoc sacrosánctum Corpus et Sánguinem tuum ab ómnibus iniquitátibus meis, et univérsis malis: et fac me tuis semper inhærére mandátis, et a te numquam separári permíttas.
+
+\rubric{Sacerdos genuflectit, accipit hostiam, eamque aliquantulum elevatam super patenam vel super calicem tenens, versus ad populum, clara voce dicit:}\\[0.15\baselineskip]
+\versicle Ecce Agnus Dei, ecce qui tollit peccáta mundi. Beáti qui ad cenam Agni vocáti sunt.\\[0.15\baselineskip]
+\rubric{Una cum populo semel subdit:}\\[0.15\baselineskip]
+\response Dómine, non sum dignus, ut intres sub téctum meum, sed tantum dic verbo, et sanábitur ánima mea.
+
+\rubric{Dum sacerdos sumit Corpus Christi, cantus ad Communionem inchoatur. Sacerdos, versus ad altare, secreto dicit:}\\[0.15\baselineskip]
+Corpus Christi custódiat me in vitam ætérnam.
+\rubric{Et reverenter sumit Corpus Christi.}
+
+\rubric{Deinde accipit calicem et secreto dicit:}\\[0.15\baselineskip]
+Sanguis Christi custódiat me in vitam ætérnam.
+\rubric{Et reverenter sumit Sanguinem Christi.}
+
+\rubric{Postea sacerdos accedit ad communicandos, unicuique hostiam parum elevatam ostendit et dicit:}\\[0.15\baselineskip]
+Corpus Christi.\\[0.15\baselineskip]
+\rubric{Communicandus respondet:}\\[0.15\baselineskip]
+Amen.\\[0.15\baselineskip]
+\rubric{Et communicatur.}
+
+\rubric{Distributione Communionis expleta, sacerdos vel minister purificat patenam super calicem et ipsum calicem. Dum purificationem peragit, sacerdos dicit secreto:}\\[0.15\baselineskip]
+Quod ore súmpsimus, Dómine, pura mente capiámus, et de múnere temporáli fiat nobis remédium sempitérnum.
+
+\rubric{Sacerdos ad sedem redire potest. Post silentium vel canticum laudis, stans ad altare vel ad sedem, versus ad populum, iunctis manibus, dicit:}\\[0.15\baselineskip]
+\versicle Orémus.\\[0.15\baselineskip]
+\rubric{Omnes aliquantulum in silentio orant. Deinde sacerdos, manibus extensis, dicit orationem post Communionem propriam diei. Ad conclusionem:}\\[0.15\baselineskip]
+\response Amen.
+
+\litheading{Ritus conclusionis}
+\versicle Dóminus vobíscum.\\[0.15\baselineskip]
+\response Et cum spíritu tuo.
+
+\rubric{Si presbyter præsidet, benedictio, si habenda est, ante dimissionem datur:}\\
+\versicle Benedícat vos omnípotens Deus, Pater, et Fílius, \redcross{} et Spíritus Sanctus.\\
+\response Amen.\\
+
+\rubric{Si Episcopus præsidet, accipit mitram et, extensis manibus, dicit:}\\[0.15\baselineskip]
+\versicle Sit nomen Dómini benedíctum.\\[0.15\baselineskip]
+\response Ex hoc nunc et usque in sǽculum.\\[0.15\baselineskip]
+\versicle Adiutórium nostrum in nómine Dómini.\\[0.15\baselineskip]
+\response Qui fecit cælum et terram.\\
+\rubric{Tunc Episcopus, accepto baculo pastorali, si eo utitur, dicit:}\\[0.15\baselineskip]
+\versicle Benedícat vos omnípotens Deus, Pater, \redcross{} et Fílius, \redcross{} et Spíritus \redcross{} Sanctus.\\
+\response Amen.
+
+\rubric{Deinde sacerdos populum dimittit, dicens:}\\[0.15\baselineskip]
+\versicle Ite, missa est.\\[0.15\baselineskip]
+\response Deo grátias.
+\end{multicols}
+
+\end{document}

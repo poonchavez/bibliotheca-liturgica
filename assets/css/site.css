@@ -31,15 +31,29 @@ body { margin: 0; min-width: 320px; }
 .edition-search input::placeholder { color: #777; }
 .search-status { min-height: 1.2em; margin: .45em 0 0 !important; color: #666; font-size: .85em; }
 .page a:not(.wordmark):not(.github-button) { color: #0645ad; text-decoration: underline; }
-.page a:not(.wordmark):not(.github-button):visited { color: #0b0080; }
+.page a:not(.wordmark):not(.github-button):visited { color: #0645ad; }
 .page a:not(.wordmark):not(.github-button):hover { color: var(--red); }
 .site-footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 2.5em; padding-top: .8em; border-top: 1px solid #ddd; color: #666; font-size: .85em; }
 
 @media (max-width: 620px) {
-  .page { padding: 18px 20px; }
-  .masthead-title { font-size: 1.65em; }
+  .page { padding: 18px 20px 20px; }
+  .masthead { gap: 14px; margin-bottom: 1.25em; }
+  .masthead-title { font-size: 1.55em; }
   .wordmark { font-size: .7em; }
-  .github-button { gap: 6px; padding: 7px 9px; font-size: .8em; }
+  .github-button { gap: 6px; padding: 10px 12px; font-size: .85em; }
   .github-button svg { width: 15px; height: 15px; }
   .page ul { padding-left: 1.6em; }
+  .edition-search input { min-height: 44px; }
+  .site-footer { gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 16px 18px 20px; }
+  .masthead { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .masthead-title { font-size: 1.5em; }
+  .github-button { margin-left: 0; min-height: 44px; }
+  .page h2 { font-size: 1.35em; }
+  .page h3 { font-size: 1.1em; }
+  .page ul { padding-left: 1.35em; }
+  .site-footer { align-items: flex-start; flex-direction: column; gap: 6px; }
 }
