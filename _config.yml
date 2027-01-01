@@ -1,0 +1,15 @@
+title: Bibliotheca Liturgica
+description: Liturgical books and sacred texts
+markdown: kramdown
+collections:
+  documents:
+    output: true
+    permalink: /editions/:name/
+exclude:
+  - node_modules
+  - src
+  - public
+  - scripts
+  - package-lock.json
+  - astro.config.mjs
+  - tsconfig.json
