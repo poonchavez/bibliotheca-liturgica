@@ -9,7 +9,7 @@ Some liturgical books and sacramental texts built with LaTeX and complied in PDF
 
 ### Order of Holy Mass
 
-- [Novus Ordo Missæ]({{ '/documents/sancta-missa/novus-ordo/novus-ordo-latin.pdf' | relative_url }}){:target="_blank" rel="noopener"}
+- [Ordo Missæ -- Novus Ordo]({{ '/documents/sancta-missa/novus-ordo/novus-ordo-latin.pdf' | relative_url }}){:target="_blank" rel="noopener"}
 
 ### Benediction of the Blessed Sacrament
 
