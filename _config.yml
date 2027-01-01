@@ -12,4 +12,3 @@ exclude:
   - documents/sancta-missa/README.md
   - liturgia
   - texmf
-  - public
