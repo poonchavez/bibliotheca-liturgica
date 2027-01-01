@@ -4,7 +4,7 @@ category: Benediction
 language: la
 languageName: Latin
 format: PDF
-file: /documents/benediction-latin.pdf
+file: /documents/benediction/benediction-latin.pdf
 description: The traditional prayers and hymns for Benediction in Latin.
 order: 2
 ---

@@ -4,7 +4,7 @@ category: Benediction
 language: zh
 languageName: Chinese
 format: PDF
-file: /documents/benediction-chinese.pdf
+file: /documents/benediction/benediction-chinese.pdf
 description: 聖體降福禮儀、聖歌及禱文。
 order: 3
 ---

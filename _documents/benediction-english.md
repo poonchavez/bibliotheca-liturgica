@@ -4,7 +4,7 @@ category: Benediction
 language: en
 languageName: English
 format: PDF
-file: /documents/benediction-english.pdf
+file: /documents/benediction/benediction-english.pdf
 description: A complete order for Benediction, with hymns, prayers, and the Divine Praises.
 order: 1
 ---
