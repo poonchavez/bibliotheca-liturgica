@@ -1,0 +1,113 @@
+% !TeX program = xelatex
+\documentclass[11pt,a5paper]{book}
+
+\usepackage[margin=1.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Palatino}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{lettrine}
+\renewcommand*{\LettrineTextFont}{\normalfont}
+
+% Liturgical colors and styling
+\definecolor{rubricred}{RGB}{165, 28, 36}
+\newcommand{\rubric}[1]{\textcolor{rubricred}{\itshape #1}}
+\newcommand{\versicle}{\textcolor{rubricred}{\textbf{V.}}\hspace{0.35em}}
+\newcommand{\response}{\textcolor{rubricred}{\textbf{R.}}\hspace{0.35em}}
+\newcommand{\drop}[2]{\lettrine[lines=2,findent=0.2em,nindent=0pt]{\color{rubricred}#1}{#2}}
+\newcommand{\litheading}[1]{%
+  \vspace{0.55\baselineskip}%
+  \noindent\textbf{\color{rubricred}\MakeUppercase{#1}}\par\nopagebreak\vspace{0.2\baselineskip}%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3\baselineskip}
+\setlength{\columnsep}{1.4em}
+\setlength{\columnseprule}{0.3pt} % Optional subtle vertical rule between columns
+\setlength{\emergencystretch}{1em}
+\renewcommand{\columnseprulecolor}{\color{rubricred!40}}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{center}
+  {\Large\bfseries\color{rubricred} BENEDICTIO SANCTISSIMI SACRAMENTI D.\,N.\,I.\,C.}
+\end{center}
+\vspace{0.2\baselineskip}
+
+\begin{multicols}{2}
+
+\litheading{Expositio}
+\rubric{Exposito Sanctissimo Sacramento, omnes genuflectunt et cantant:}
+
+\drop{O}{salutaris} Hostia,\\
+Quæ cæli pandis ostium:\\
+Bella premunt hostilia,\\
+Da robur, fer auxilium.
+
+Uni trinoque Domino\\
+Sit sempiterna gloria,\\
+Qui vitam sine termino\\
+Nobis donet in patria. Amen.
+
+\litheading{Tantum Ergo}
+\rubric{Post adorationem, minister surgit, incensat Sanctissimum Sacramentum, et omnes cantant:}
+
+\drop{T}{antum} ergo Sacramentum\\
+Veneremur cernui:\\
+Et antiquum documentum\\
+Novo cedat ritui:\\
+Præstet fides supplementum\\
+Sensuum defectui.
+
+Genitori, Genitoque\\
+Laus et iubilatio,\\
+Salus, honor, virtus quoque\\
+Sit et benedictio:\\
+Procedenti ab utroque\\
+Compar sit laudatio. Amen.
+
+\litheading{Versiculus et Oratio}
+
+\versicle Panem de cælo præstitisti eis. \rubric{(T.P.)} Alleluia.\\
+\response Omne delectamentum in se habentem. \rubric{(T.P.)} Alleluia.
+
+\drop{O}{remus.}\\
+Deus, qui nobis sub Sacramento mirabili passionis tuæ memoriam reliquisti: tribue, quæsumus, ita nos Corporis et Sanguinis tui sacra mysteria venerari; ut redemptionis tuæ fructum in nobis iugiter sentiamus. Qui vivis et regnas in sæcula sæculorum.\\
+\response Amen.
+
+\litheading{Laudes Divinæ}
+\rubric{Data benedictione cum ostensorio, omnes genuflexi recitant:}
+
+Benedictus Deus.\\
+Benedictum Nomen Sanctum eius.\\
+Benedictus Iesus Christus, verus Deus et verus Homo.\\
+Benedictus Nomen Iesu.\\
+Benedictus Cor eius sacratissimum.\\
+Benedictus Sanguis eius pretiosissimus.\\
+Benedictus Iesus in sanctissimo altaris Sacramento.\\
+Benedictus Sanctus Spiritus, Paraclitus.\\
+Benedicta excelsa Mater Dei, Maria sanctissima.\\
+Benedicta sancta eius et immaculata Conceptio.\\
+Benedicta eius gloriosa Assumptio.\\
+Benedictum Nomen Mariæ, Virginis et Matris.\\
+Benedictus Sanctus Ioseph, eius castissimus Sponsus.\\
+Benedictus Deus in Angelis suis, et in Sanctis suis. Amen.
+
+\litheading{Repositio}
+\rubric{Dum reponitur Sanctissimum Sacramentum, cantatur Antiphona cum Psalmo 116:}
+
+\rubric{Ant.} Adoremus in æternum sanctissimum Sacramentum.
+
+Laudate Dominum, omnes gentes: * laudate eum, omnes populi.\\
+Quoniam confirmata est super nos misericordia eius: * et veritas Domini manet in æternum.
+
+Gloria Patri, et Filio, * et Spiritui Sancto.\\
+Sicut erat in principio, et nunc, et semper, * et in sæcula sæculorum. Amen.
+
+\rubric{Ant.} Adoremus in æternum sanctissimum Sacramentum.
+
+\end{multicols}
+
+\end{document}
