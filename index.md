@@ -5,7 +5,11 @@ title: Home
 
 ## Liturgical books and sacred texts
 
-Browse liturgical books and sacred texts prepared for prayer and worship.
+Some liturgical books and sacramental texts built with LaTeX.
+
+### Order of Holy Mass
+
+Coming soon...
 
 ### Benediction of the Blessed Sacrament
 

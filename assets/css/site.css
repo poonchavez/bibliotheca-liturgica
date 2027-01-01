@@ -2,7 +2,7 @@
   color-scheme: light;
   font-family: Garamond, "EB Garamond", Georgia, serif;
   color: #222;
-  background: #fff;
+  background: #fbf9f4;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --red: #8c302a;
@@ -11,24 +11,28 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
 .page { max-width: 980px; margin: 0 auto; padding: 24px 32px 20px; }
-.masthead { margin-bottom: 1.5em; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 1.5em; }
 .masthead-title { margin: 0; font-size: 2em; font-weight: 600; line-height: 1.2; }
 .wordmark { display: inline-flex; align-items: baseline; gap: .38em; color: inherit; font-size: .82em; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
 .wordmark-word { white-space: nowrap; }
 .wordmark-dropcap { margin-right: .08em; color: var(--red); font-size: 1.35em; line-height: .8; }
 .wordmark:hover { color: inherit; }
+.github-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid #c9c5bb; border-radius: 5px; background: #fffefa; color: #222; font-family: inherit; font-size: .9em; font-weight: 600; line-height: 1.2; text-decoration: none !important; white-space: nowrap; }
+.github-button:hover { border-color: #8d8980; background: #f2efe8; color: #111 !important; }
 .page h2 { margin: .83em 0; font-size: 1.5em; }
 .page h3 { margin: 1em 0; font-size: 1.17em; }
 .page p { margin: 1em 0; line-height: 1.5; }
 .page ul { margin: 1em 0; padding-left: 2.5em; }
 .page li { margin: .35em 0; line-height: 1.45; }
-.page a:not(.wordmark) { color: #0645ad; text-decoration: underline; }
-.page a:not(.wordmark):visited { color: #0b0080; }
-.page a:not(.wordmark):hover { color: var(--red); }
-.site-footer { margin-top: 2.5em; padding-top: .8em; border-top: 1px solid #ddd; color: #666; font-size: .85em; }
+.page a:not(.wordmark):not(.github-button) { color: #0645ad; text-decoration: underline; }
+.page a:not(.wordmark):not(.github-button):visited { color: #0b0080; }
+.page a:not(.wordmark):not(.github-button):hover { color: var(--red); }
+.site-footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 2.5em; padding-top: .8em; border-top: 1px solid #ddd; color: #666; font-size: .85em; }
 
 @media (max-width: 620px) {
   .page { padding: 18px 20px; }
   .masthead-title { font-size: 1.65em; }
+  .wordmark { font-size: .7em; }
+  .github-button { gap: 6px; padding: 7px 9px; font-size: .8em; }
   .page ul { padding-left: 1.6em; }
 }
