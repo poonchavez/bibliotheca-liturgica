@@ -5,7 +5,7 @@ title: Home
 
 ## Liturgical books and sacred texts
 
-Some liturgical books and sacramental texts built with LaTeX and complied in PDF.
+Explore liturgical books and sacramental texts, typeset with <span class="latex-logo" role="img" aria-label="LaTeX">L<sup>a</sup>T<sub>E</sub>X</span> and available as PDF editions.
 
 ### Order of Holy Mass
 

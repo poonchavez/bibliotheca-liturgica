@@ -17,6 +17,10 @@ body { margin: 0; min-width: 320px; }
 .wordmark-word { white-space: nowrap; }
 .wordmark-dropcap { margin-right: .08em; color: var(--red); font-size: 1.35em; line-height: .8; }
 .wordmark:hover { color: inherit; }
+.latex-logo { white-space: nowrap; }
+.latex-logo sup, .latex-logo sub { font-size: .65em; line-height: 0; position: relative; vertical-align: baseline; }
+.latex-logo sup { top: -.52em; }
+.latex-logo sub { bottom: -.12em; }
 .chinese-title { font-family: "Songti TC", "Songti SC", "Noto Serif CJK TC", serif; }
 .github-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-left: auto; padding: 8px 12px; border: 1px solid #c9c5bb; border-radius: 5px; background: #fffefa; color: #222; font-family: inherit; font-size: .9em; font-weight: 600; line-height: 1.2; text-decoration: none !important; white-space: nowrap; flex-shrink: 0; }
 .github-button:hover { border-color: #8d8980; background: #f2efe8; color: #111 !important; }
