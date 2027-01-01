@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+\documentclass[11pt,a5paper]{book}
+
+\makeatletter
+\def\input@path{{./texmf/tex/latex/lettrine/}{../../../texmf/tex/latex/lettrine/}}
+\makeatother
+
+\usepackage[margin=1.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Songti TC}[AutoFakeSlant=0.2]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{lettrine}
+\renewcommand*{\LettrineTextFont}{\normalfont}
+
+\definecolor{rubricred}{RGB}{165, 28, 36}
+\newcommand{\rubric}[1]{\textcolor{rubricred}{\itshape #1}}
+\newcommand{\versicle}{\textcolor{rubricred}{\textbf{V.}}\hspace{0.35em}}
+\newcommand{\response}{\textcolor{rubricred}{\textbf{R.}}\hspace{0.35em}}
+\newcommand{\drop}[2]{\lettrine[lines=2,findent=0.2em,nindent=0pt]{\color{rubricred}#1}{#2}}
+\newcommand{\litheading}[1]{%
+  \vspace{0.55\baselineskip}%
+  \noindent\textbf{\color{rubricred}\MakeUppercase{#1}}\par\nopagebreak\vspace{0.2\baselineskip}%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3\baselineskip}
+\setlength{\columnsep}{1.4em}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\columnseprulecolor}{\color{rubricred!40}}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{center}
+  {\Large\bfseries\color{rubricred}明供聖體及聖體降福}
+\end{center}
+\vspace{0.2\baselineskip}
+
+\begin{multicols}{2}
+
+  \litheading{恭迎聖體}
+  \begin{minipage}{\columnwidth}
+  \par\vspace{0.3\baselineskip}
+
+  信友請來讚美上主，\\
+  稱頌奧妙之聖體。\\
+  又請稱頌至聖寶血，\\
+  主因贖世盡傾流。\\
+  萬邦之王生於聖母，\\
+  自甘流血為人類。\\
+
+  \litheading{皇皇聖體}
+  \par\vspace{0.3\baselineskip}
+
+  皇皇聖體尊高無比，\\
+  我們俯首至欽祟。\\
+  古教舊禮己成陳跡，\\
+  新約禮儀繼聖功。\\
+  五官之力有所不及，\\
+  應由信德來補充。\\
+
+  讚美聖父讚美聖子，\\
+  歡欣踴躍來主前。\\
+  歌頌救主凱旋勝利，\\
+  頌揚主德浩無邊。\\
+  聖神發自聖父聖子，\\
+  同尊同榮同威嚴。亞孟。\\
+
+  \versicle 主，祢賜給我們天國的食糧。\\
+  \response 它給我們帶來了喜樂。\\
+
+  \versicle 請眾同禱︰天主，祢在這奇妙的聖事內，給我們留下了祢苦難的紀念；求祢使我們虔誠欽崇祢體血的神聖奧跡，俾能常常領受祢救贖的果實。祢永生永王。\\
+  \response 亞孟。\\
+  \end{minipage}
+
+  \begin{minipage}{\columnwidth}
+  \litheading{聖體降福}
+
+  \litheading{讚美天主}
+
+  讚美天主。\\
+  讚美天主聖名。\\
+  讚美耶穌基利斯督真是天主又是真人。\\
+  讚美耶穌聖名。\\
+  讚美耶穌至聖之心。\\
+  讚美耶穌寶血。\\
+  讚美耶穌在至聖之聖體聖事內。\\
+  讚美師保聖神。\\
+  讚美至高至聖瑪利亞天主之母。\\
+  讚美聖母至聖而無玷之始胎。\\
+  讚美聖母蒙召升天。\\
+  讚美童貞聖母瑪利亞之名。\\
+  讚美聖若瑟聖母之淨配。\\
+  讚美天主於其天神及諸聖人中，至於世世。亞孟。\\
+  \end{minipage}
+
+  \begin{minipage}{\columnwidth}
+  \litheading{恭送聖體}
+
+  \rubric{對經：}讓我們永遠朝拜至聖的聖體。\\
+
+  列國萬民，請讚美上主，* 一切民族，請歌頌上主！\\
+  因為祂的仁愛厚加於我們，* 上主的忠誠必要永遠常存。\\
+
+  願光榮歸於父、及子、及聖神；* 起初如何，今日亦然，直到永遠。亞孟。\\
+
+  \rubric{對經：}讓我們永遠朝拜至聖的聖體。
+  \end{minipage}
+\end{multicols}
+
+\end{document}
