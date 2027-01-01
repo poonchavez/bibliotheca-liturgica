@@ -1,5 +1,5 @@
 ---
-title: 聖體降福
+title: 明供聖體及聖體降福
 category: Benediction
 language: zh
 languageName: Chinese
