@@ -3,9 +3,6 @@ description: Liturgical books and sacred texts
 url: https://poonchavez.github.io
 baseurl: /bibliotheca-liturgica
 markdown: kramdown
-collections:
-  documents:
-    output: false
 exclude:
   - README.md
   - documents/benediction/README.md

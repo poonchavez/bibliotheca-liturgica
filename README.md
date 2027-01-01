@@ -4,7 +4,7 @@ Bibliotheca Liturgica is a small static catalogue of liturgical books and sacred
 
 ## Website
 
-The homepage is `index.md`. Catalogue records live in `_documents/`, and the site lists them by their `order` front matter field. PDF files are stored under `documents/` and linked with Jekyll's `relative_url` filter so they work under the GitHub Pages project path.
+The homepage is `index.md`, with direct links to the PDF editions. PDF files are stored under `documents/` and linked with Jekyll's `relative_url` filter so they work under the GitHub Pages project path.
 
 The GitHub Actions workflow in `.github/workflows/jekyll.yml` builds and deploys the site. To preview locally, install Jekyll and run:
 
@@ -12,7 +12,7 @@ The GitHub Actions workflow in `.github/workflows/jekyll.yml` builds and deploys
 jekyll serve --baseurl ""
 ```
 
-Add an edition by creating a Markdown record in `_documents/` with the same front matter fields as an existing record, placing its PDF under `documents/`, and setting the record's `file` value to the path from the site root (for example, `/documents/benediction/benediction-english.pdf`).
+To add an edition, place its PDF under `documents/` and add a Markdown link to `index.md` using the path from the site root with the `relative_url` filter.
 
 ## TeX editions
 
@@ -31,7 +31,3 @@ xelatex liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.tex
 ```
 
 Copy the generated PDF to `documents/sancta-missa/novus-ordo/novus-ordo-latin.pdf` for publication. The shared `lettrine` package remains in `texmf/tex/latex/lettrine/`.
-
-## Jekyll collection
-
-The `_documents/` directory is configured as a Jekyll collection named `documents`. The same records provide the titles, languages, descriptions, ordering, and PDF paths used on the homepage.

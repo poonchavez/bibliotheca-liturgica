@@ -13,9 +13,6 @@ Some liturgical books and sacramental texts built with LaTeX and complied in PDF
 
 ### Benediction of the Blessed Sacrament
 
-{% assign editions = site.documents | where: 'category', 'Benediction' | sort: 'order' %}
-{% for edition in editions %}
-- [{{ edition.languageName }} — {{ edition.title }} (PDF)]({{ edition.file | relative_url }}){:target="_blank" rel="noopener"}
-  {{ edition.description }}
-{% endfor %}
-{: #edition-list }
+- [English — Benediction of the Blessed Sacrament (PDF)]({{ '/documents/benediction/benediction-english.pdf' | relative_url }}){:target="_blank" rel="noopener"}
+- [Latin — Benedictio Sanctissimi Sacramenti D. N. I. C. (PDF)]({{ '/documents/benediction/benediction-latin.pdf' | relative_url }}){:target="_blank" rel="noopener"}
+- [Chinese — 明供聖體及聖體降福 (PDF)]({{ '/documents/benediction/benediction-chinese.pdf' | relative_url }}){:target="_blank" rel="noopener"}
