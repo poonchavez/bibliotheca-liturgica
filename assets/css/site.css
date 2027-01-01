@@ -17,13 +17,19 @@ body { margin: 0; min-width: 320px; }
 .wordmark-word { white-space: nowrap; }
 .wordmark-dropcap { margin-right: .08em; color: var(--red); font-size: 1.35em; line-height: .8; }
 .wordmark:hover { color: inherit; }
-.github-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid #c9c5bb; border-radius: 5px; background: #fffefa; color: #222; font-family: inherit; font-size: .9em; font-weight: 600; line-height: 1.2; text-decoration: none !important; white-space: nowrap; }
+.github-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-left: auto; padding: 8px 12px; border: 1px solid #c9c5bb; border-radius: 5px; background: #fffefa; color: #222; font-family: inherit; font-size: .9em; font-weight: 600; line-height: 1.2; text-decoration: none !important; white-space: nowrap; flex-shrink: 0; }
 .github-button:hover { border-color: #8d8980; background: #f2efe8; color: #111 !important; }
+.github-button:focus-visible, .edition-search input:focus-visible { outline: 3px solid #77654b; outline-offset: 3px; }
 .page h2 { margin: .83em 0; font-size: 1.5em; }
 .page h3 { margin: 1em 0; font-size: 1.17em; }
 .page p { margin: 1em 0; line-height: 1.5; }
 .page ul { margin: 1em 0; padding-left: 2.5em; }
 .page li { margin: .35em 0; line-height: 1.45; }
+.edition-search { max-width: 460px; margin: 1.1em 0 1.35em; }
+.edition-search label { display: block; margin-bottom: .4em; font-size: .95em; font-weight: 600; }
+.edition-search input { width: 100%; padding: .62em .75em; border: 1px solid #aaa69c; border-radius: 4px; background: #fffefa; color: inherit; font: inherit; }
+.edition-search input::placeholder { color: #777; }
+.search-status { min-height: 1.2em; margin: .45em 0 0 !important; color: #666; font-size: .85em; }
 .page a:not(.wordmark):not(.github-button) { color: #0645ad; text-decoration: underline; }
 .page a:not(.wordmark):not(.github-button):visited { color: #0b0080; }
 .page a:not(.wordmark):not(.github-button):hover { color: var(--red); }
@@ -34,5 +40,6 @@ body { margin: 0; min-width: 320px; }
   .masthead-title { font-size: 1.65em; }
   .wordmark { font-size: .7em; }
   .github-button { gap: 6px; padding: 7px 9px; font-size: .8em; }
+  .github-button svg { width: 15px; height: 15px; }
   .page ul { padding-left: 1.6em; }
 }
