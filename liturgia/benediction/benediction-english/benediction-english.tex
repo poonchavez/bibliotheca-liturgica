@@ -1,0 +1,114 @@
+% !TeX program = xelatex
+\documentclass[11pt,a5paper]{book}
+
+\makeatletter
+\def\input@path{{./texmf/tex/latex/lettrine/}{../../../texmf/tex/latex/lettrine/}}
+\makeatother
+
+\usepackage[margin=1.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Palatino}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{lettrine}
+\renewcommand*{\LettrineTextFont}{\normalfont}
+
+\definecolor{rubricred}{RGB}{165, 28, 36}
+\newcommand{\rubric}[1]{\textcolor{rubricred}{\itshape #1}}
+\newcommand{\versicle}{\textcolor{rubricred}{\textbf{V.}}\hspace{0.35em}}
+\newcommand{\response}{\textcolor{rubricred}{\textbf{R.}}\hspace{0.35em}}
+\newcommand{\drop}[2]{\lettrine[lines=2,findent=0.2em,nindent=0pt]{\color{rubricred}#1}{#2}}
+\newcommand{\litheading}[1]{%
+  \vspace{0.55\baselineskip}%
+  \noindent\textbf{\color{rubricred}\MakeUppercase{#1}}\par\nopagebreak\vspace{0.2\baselineskip}%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3\baselineskip}
+\setlength{\columnsep}{1.4em}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\columnseprulecolor}{\color{rubricred!40}}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{center}
+  {\Large\bfseries\color{rubricred} BENEDICTION OF THE BLESSED SACRAMENT}
+\end{center}
+\vspace{0.2\baselineskip}
+
+\begin{multicols}{2}
+
+\litheading{Exposition}
+\rubric{When the Blessed Sacrament is exposed, all kneel and sing:}
+
+\drop{O}{} saving Victim, gate of heaven,\\
+opened wide for us below;\\
+hostile forces press around us;\\
+grant us strength and bring us aid.
+
+To the Three-in-One, our Lord,\\
+be everlasting glory given;\\
+may he grant us life unending\\
+in our homeland there in heaven. Amen.
+
+\litheading{Tantum Ergo}
+\rubric{After adoration, the minister rises and incenses the Blessed Sacrament; all sing:}
+
+\drop{T}{herefore} so great a Sacrament\\
+let us worship, bowed low;\\
+let the ancient observance\\
+yield to the new rite;\\
+let faith supply what our senses\\
+cannot grasp or know.
+
+To the Father and the Son\\
+be praise and jubilation;\\
+salvation, honor, might, and blessing;\\
+to the Spirit proceeding from both\\
+let equal praise be given. Amen.
+
+\litheading{Verse and Prayer}
+
+\versicle You gave them bread from heaven. \rubric{(T.P.)} Alleluia.\\
+\response Containing all delight within itself. \rubric{(T.P.)} Alleluia.
+
+\rubric{Let us pray.}
+\drop{O}{} God, in this wondrous Sacrament you left us a memorial of your Passion. Grant, we pray, that we may so honor the sacred mysteries of your Body and Blood that we may always experience within us the fruit of your redemption. You who live and reign for ever and ever.\\
+\response Amen.
+
+\litheading{The Divine Praises}
+\rubric{After the blessing with the monstrance, all kneel and recite:}
+
+Blessed be God.\\
+Blessed be his holy Name.\\
+Blessed be Jesus Christ, true God and true Man.\\
+Blessed be the Name of Jesus.\\
+Blessed be his most Sacred Heart.\\
+Blessed be his most Precious Blood.\\
+Blessed be Jesus in the most holy Sacrament of the altar.\\
+Blessed be the Holy Spirit, the Paraclete.\\
+Blessed be Mary, the exalted Mother of God, most holy.\\
+Blessed be her holy and Immaculate Conception.\\
+Blessed be her glorious Assumption.\\
+Blessed be the Name of Mary, Virgin and Mother.\\
+Blessed be Saint Joseph, her most chaste spouse.\\
+Blessed be God in his Angels and in his Saints. Amen.
+
+\litheading{Reposition}
+\rubric{As the Blessed Sacrament is reposed, the antiphon and Psalm 116 are sung:}
+
+\rubric{Ant.} Let us adore for ever the Most Holy Sacrament.
+
+Praise the Lord, all nations; * praise him, all peoples.\\
+For his steadfast love toward us is strong, * and the Lord's faithfulness endures for ever.
+
+Glory be to the Father, and to the Son, * and to the Holy Spirit.\\
+As it was in the beginning, is now, and ever shall be, * world without end. Amen.
+
+\rubric{Ant.} Let us adore for ever the Most Holy Sacrament.
+
+\end{multicols}
+\end{document}

@@ -1,11 +1,11 @@
 # Fdb version 4
-["xdvipdfmx"] 1798822837.03365 "liturgia/benediction-latin/benediction-latin.xdv" "liturgia/benediction-latin/benediction-latin.pdf" "liturgia/benediction-latin/benediction-latin" 1798822837.42574 0
-  "benediction-latin.xdv" 0 -1 0 ""
-  "liturgia/benediction-latin/benediction-latin.xdv" 1798822836.86737 24692 7fe14ac41947a67e878e24ab28174630 "xelatex"
+["xdvipdfmx"] 1798823439.70808 "liturgia/benediction/benediction-english/benediction-english.xdv" "liturgia/benediction/benediction-english/benediction-english.pdf" "liturgia/benediction/benediction-english/benediction-english" 1798823440.38481 0
+  "benediction-english.xdv" 0 -1 0 ""
+  "liturgia/benediction/benediction-english/benediction-english.xdv" 1798823439.52443 26164 5227c7d51bd763cb42ca9010124520b6 "xelatex"
   (generated)
-  "liturgia/benediction-latin/benediction-latin.pdf"
+  "liturgia/benediction/benediction-english/benediction-english.pdf"
   (rewritten before read)
-["xelatex"] 1798822835.38014 "liturgia/benediction-latin/benediction-latin.tex" "liturgia/benediction-latin/benediction-latin.xdv" "benediction-latin" 1798822837.4241 0
+["xelatex"] 1798823437.70711 "liturgia/benediction/benediction-english/benediction-english.tex" "liturgia/benediction/benediction-english/benediction-english.xdv" "benediction-english" 1798823440.38217 0
   "/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty" 1734129479 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
   "/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty" 1572645307 1057 525c2192b5febbd8c1f662c9468335bb ""
   "/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/bk11.clo" 1748806692 8303 2071da3acba2d0a95d86972f99c305b1 ""
@@ -32,13 +32,13 @@
   "/usr/local/texlive/2026basic/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026basic/texmf-var/web2c/xetex/xelatex.fmt" 1798817501 5411346 8360ccfb076e2937f2a9884a82780b54 ""
   "/usr/local/texlive/2026basic/texmf.cnf" 1772405582 628 bbc09d6d38872d53c11bb48dc9b14e88 ""
-  "liturgia/benediction-latin/benediction-latin.aux" 1798822836.85622 32 044b7f8fc9779af7531264e0c5c84b6d "xelatex"
-  "liturgia/benediction-latin/benediction-latin.tex" 1798822818.54154 3838 326610ff7deff6f194b9c1d06a3db2a9 ""
+  "liturgia/benediction/benediction-english/benediction-english.aux" 1798823439.51184 32 044b7f8fc9779af7531264e0c5c84b6d "xelatex"
+  "liturgia/benediction/benediction-english/benediction-english.tex" 1798823433.6067 3913 2e0fd07369453c376e9298c95594fa6f ""
   "texmf/tex/latex/lettrine/lettrine.cfg" 1798822049.57699 1377 1572f06fa6bf6d8e0a1cc9d612d9b60a ""
   "texmf/tex/latex/lettrine/lettrine.sty" 1798822049.45548 12409 2337d8b212fa9553db1946c781bb33ff ""
   (generated)
-  "liturgia/benediction-latin/benediction-latin.aux"
-  "liturgia/benediction-latin/benediction-latin.fls"
-  "liturgia/benediction-latin/benediction-latin.log"
-  "liturgia/benediction-latin/benediction-latin.xdv"
+  "liturgia/benediction/benediction-english/benediction-english.aux"
+  "liturgia/benediction/benediction-english/benediction-english.fls"
+  "liturgia/benediction/benediction-english/benediction-english.log"
+  "liturgia/benediction/benediction-english/benediction-english.xdv"
   (rewritten before read)
