@@ -1,15 +1,15 @@
 title: Bibliotheca Liturgica
 description: Liturgical books and sacred texts
+url: https://poonchavez.github.io
+baseurl: /bibliotheca-liturgica
 markdown: kramdown
 collections:
   documents:
-    output: true
-    permalink: /editions/:name/
+    output: false
 exclude:
-  - node_modules
-  - src
+  - README.md
+  - documents/benediction/README.md
+  - documents/sancta-missa/README.md
+  - liturgia
+  - texmf
   - public
-  - scripts
-  - package-lock.json
-  - astro.config.mjs
-  - tsconfig.json

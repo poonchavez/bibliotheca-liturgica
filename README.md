@@ -1,59 +1,29 @@
 # Bibliotheca Liturgica
 
-Bibliotheca Liturgica is a small digital catalogue of liturgical books and sacred texts. It brings together a static website, Markdown catalogue records, source files for printable editions, and their PDF documents.
+Bibliotheca Liturgica is a small static catalogue of liturgical books and sacred texts. GitHub Pages builds the website with Jekyll; the design uses a simple page layout, a small stylesheet, and direct links to the PDF editions.
 
 ## Website
 
-The site is built with [Astro](https://astro.build/). Its catalogue entries are Markdown files in `_documents/`; the PDFs they describe are stored in `documents/`. During the Astro build, `scripts/copy-documents.mjs` copies those PDFs into `public/documents/` for the generated site.
+The homepage is `index.md`. Catalogue records live in `_documents/`, and the site lists them by their `order` front matter field. PDF files are stored under `documents/` and linked with Jekyll's `relative_url` filter so they work under the GitHub Pages project path.
 
-Install the JavaScript dependencies and start a local development server:
-
-```sh
-npm install
-npm run dev
-```
-
-Create a production build with:
+The GitHub Actions workflow in `.github/workflows/jekyll.yml` builds and deploys the site. To preview locally, install Jekyll and run:
 
 ```sh
-npm run build
+jekyll serve --baseurl ""
 ```
 
-To add a catalogue entry, create a Markdown file in `_documents/` using the front matter fields from an existing entry, then add the corresponding PDF under `documents/`.
+Add an edition by creating a Markdown record in `_documents/` with the same front matter fields as an existing record, placing its PDF under `documents/`, and setting the record's `file` value to the path from the site root (for example, `/documents/benediction/benediction-english.pdf`).
 
 ## TeX editions
 
-The `liturgia/benediction/` directory contains the TeX source for the Benediction of the Blessed Sacrament in English, Latin, and Chinese. Each edition is an independent A5 booklet source and is intended to be compiled with **XeLaTeX**. XeLaTeX is needed for `fontspec` and for the Chinese edition's line-breaking settings.
-
-From the repository root, compile an edition with:
+The `liturgia/benediction/` directory contains XeLaTeX source files for English, Latin, and Chinese editions of the Benediction of the Blessed Sacrament. Each language has its own subdirectory and `.tex` file. From the repository root, compile one with:
 
 ```sh
 xelatex liturgia/benediction/benediction-english/benediction-english.tex
-xelatex liturgia/benediction/benediction-latin/benediction-latin.tex
-xelatex liturgia/benediction/benediction-chinese/benediction-chinese.tex
 ```
 
-The generated PDF is written beside the corresponding `.tex` file. The English and Latin editions request the Palatino font; the Chinese edition requests Songti TC. Install those fonts on your system, or change `\setmainfont` in the relevant source to a font you have installed.
+Replace `english` with `latin` or `chinese` for the other editions. The English and Latin sources request Palatino; the Chinese source requests Songti TC. The `lettrine` package source used by these documents is in `texmf/tex/latex/lettrine/`.
 
-### LaTeX classes and packages
+## Jekyll collection
 
-The sources use the standard `book` document class at 11 pt on A5 paper. They load these packages:
-
-| Package | Use |
-| --- | --- |
-| `geometry` | Sets the page margins to 1.3 cm. |
-| `fontspec` | Selects system fonts through XeLaTeX. |
-| `xcolor` | Colors headings, rubrics, and versicle/response markers. |
-| `multicol` | Lays out the service in two columns. |
-| `microtype` | Improves typographic spacing and justification. |
-| `lettrine` | Creates decorative dropped initials. |
-
-The project includes its `lettrine` package source at `texmf/tex/latex/lettrine/lettrine.sty`, so that package does not need to be installed separately. The other packages are supplied by a typical LaTeX distribution such as TeX Live or MiKTeX. `book` is a standard LaTeX class rather than a separate package.
-
-## Jekyll
-
-The `_documents/` directory is also configured as a Jekyll collection named `documents` in `_config.yml`. To serve the collection with Jekyll, install Jekyll and run:
-
-```sh
-jekyll serve
-```
+The `_documents/` directory is configured as a Jekyll collection named `documents`. The same records provide the titles, languages, descriptions, ordering, and PDF paths used on the homepage.
