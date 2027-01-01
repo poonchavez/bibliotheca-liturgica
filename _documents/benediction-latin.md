@@ -1,5 +1,5 @@
 ---
-title: Benedictio Sanctissimi Sacramenti
+title: Benedictio Sanctissimi Sacramenti D. N. I. C.
 category: Benediction
 language: la
 languageName: Latin
