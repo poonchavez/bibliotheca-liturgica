@@ -38,7 +38,8 @@ body { margin: 0; min-width: 320px; }
 .page a:not(.wordmark):not(.github-button) { color: #0645ad; text-decoration: underline; }
 .page a:not(.wordmark):not(.github-button):visited { color: #0645ad; }
 .page a:not(.wordmark):not(.github-button):hover { color: var(--red); }
-.site-footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 2.5em; padding-top: .8em; border-top: 1px solid #ddd; color: #666; font-size: .85em; }
+.site-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; margin-top: 2.5em; padding-top: .8em; border-top: 1px solid #ddd; color: #666; font-size: .85em; }
+.site-footer > :last-child { text-align: right; }
 
 @media (max-width: 620px) {
   .page { padding: 18px 20px 20px; }
@@ -60,5 +61,6 @@ body { margin: 0; min-width: 320px; }
   .page h2 { font-size: 1.35em; }
   .page h3 { font-size: 1.1em; }
   .page ul { padding-left: 1.35em; }
-  .site-footer { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .site-footer { display: flex; align-items: center; flex-direction: column; gap: 6px; text-align: center; }
+  .site-footer > :last-child { text-align: center; }
 }
