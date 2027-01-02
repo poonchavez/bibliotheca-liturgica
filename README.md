@@ -30,4 +30,4 @@ The Latin Novus Ordo Mass source and its `liturg` and Babel Latin support files 
 latexmk liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.tex
 ```
 
-The repository's `.latexmkrc` builds with XeLaTeX and automatically copies the PDF to `documents/sancta-missa/novus-ordo/novus-ordo-latin.pdf` after a successful build of this source. Use `latexmk` (or the editor's `latexmk` build recipe) so the website copy updates; a direct `xelatex` command does not run the post-build hook. The shared `lettrine` package remains in `texmf/tex/latex/lettrine/`.
+The Cantonese Romanization source is in `liturgia/sancta-missa/novus-ordo/novus-ordo-cantonese-romanization/`. Build either Novus Ordo source from the repository root with `latexmk -xelatex path/to/source.tex`. After a successful build, the repository's `.latexmkrc` updates the matching PDF in `documents/sancta-missa/novus-ordo/`, so the source PDF and website copy stay in sync. Use `latexmk` (or the editor's `latexmk` build recipe); a direct `xelatex` command does not run the post-build hook. The shared `lettrine` package remains in `texmf/tex/latex/lettrine/`.

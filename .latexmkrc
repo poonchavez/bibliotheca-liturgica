@@ -1,5 +1,5 @@
 # Build PDFs with XeLaTeX. The post-build hook publishes only the Novus Ordo
-# PDF; the script checks the source path before copying anything.
+# PDFs; the script checks the source path before copying either edition.
 use Cwd qw(abs_path);
 my $repo_root = abs_path('.');
 $pdf_mode = 5;

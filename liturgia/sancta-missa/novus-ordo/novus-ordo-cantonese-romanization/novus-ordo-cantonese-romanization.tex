@@ -1,0 +1,512 @@
+% !TeX program = latexmk
+\documentclass[11pt,a5paper]{book}
+\makeatletter
+\def\input@path{{../novus-ordo-latin/texmf/tex/latex/liturg/}{../novus-ordo-latin/texmf/tex/generic/babel/}{./texmf/tex/latex/liturg/}{./texmf/tex/generic/babel/}{liturgia/sancta-missa/novus-ordo/novus-ordo-latin/texmf/tex/latex/liturg/}{liturgia/sancta-missa/novus-ordo/novus-ordo-latin/texmf/tex/generic/babel/}{texmf/tex/latex/lettrine/}{../../../../texmf/tex/latex/lettrine/}}
+\makeatother
+\usepackage[margin=1.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Songti TC}[AutoFakeSlant=0.2]
+\newfontfamily\latinfont{Palatino}
+\newfontfamily\crossfont{Arial Unicode MS}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{lettrine}
+\usepackage{liturg}
+\usepackage{eso-pic}
+\definecolor{rubricred}{RGB}{165, 28, 36}
+\definecolor{covergold}{RGB}{224, 194, 132}
+\newcommand{\redcross}{\textcolor{rubricred}{{\crossfont ✠}}}
+\newcommand{\versicle}{\textcolor{rubricred}{\textbf{主祭：}}\hspace{0.35em}}
+\renewcommand{\response}{\textcolor{rubricred}{\textbf{信眾：}}\hspace{0.35em}}
+\newcommand{\rubric}[1]{\textcolor{rubricred}{\itshape #1}}
+\newcommand{\rubricline}[1]{\par\vspace{0.12\baselineskip}\noindent{\small\rubric{#1}}\par\vspace{0.08\baselineskip}}
+\newcommand{\Needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\newpage\fi}
+\newcommand{\zhline}[1]{\noindent #1\par\vspace{0.02\baselineskip}}
+\newcommand{\jyutline}[1]{{\small\color{black!72}\noindent #1\par}\vspace{0.16\baselineskip}}
+\newcommand{\latinheading}[1]{\Needspace{3.5\baselineskip}\vspace{0.4\baselineskip}\noindent{\latinfont\small\bfseries\color{rubricred}#1}\par\nopagebreak[3]}
+\newcommand{\zhheading}[1]{\Needspace{4.5\baselineskip}\vspace{0.55\baselineskip}\noindent{\large\bfseries\color{rubricred}#1}\par\nopagebreak[3]\vspace{0.08\baselineskip}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\pagestyle{empty}
+% Cover page styled to accompany the Latin edition.
+\pagecolor{white}
+\color{rubricred}
+\thispagestyle{empty}
+\AddToShipoutPictureFG*{%
+  \setlength{\unitlength}{1mm}%
+  \setlength{\fboxrule}{0.8pt}%
+  \AtPageLowerLeft{\put(13,13){\color{rubricred}\framebox(122,184){}}}%
+}
+\begin{center}
+  \vspace*{\fill}
+  {\color{rubricred}\rule{0.72\linewidth}{0.6pt}}\par
+  \vspace{0.75cm}
+  {\fontsize{34}{40}\selectfont\color{rubricred}{\crossfont ✠}}\par
+  \vspace{0.6cm}
+  {\fontsize{25}{30}\selectfont\bfseries 彌撒常用經文}\par
+  \vspace{0.16cm}
+  {\large 粵語繁體中文及粵拼羅馬化}\par
+  \vspace{0.15cm}
+  {\small 供香港及澳門教區教會使用\par}
+  \vspace{0.55cm}
+  {\color{covergold}\rule{0.38\linewidth}{0.5pt}}\par
+  \vspace{0.6cm}
+  {\latinfont\fontsize{24}{29}\selectfont\bfseries ORDINARUM MISSÆ}\par
+  \vspace{0.25cm}
+  {\latinfont\large IN LINGUA CANTONENSI TRADITIONALI\\
+    CUM ROMANIZATIONE}\par
+  \vspace{0.12cm}
+  {\latinfont\small IN USUM ECCLESIÆ SCIIAMCHIAMENSIS ET MACAONENSIS}\par
+  \vspace{0.32cm}
+  {\color{covergold}\rule{0.38\linewidth}{0.5pt}}\par
+  \vspace{0.32cm}
+  {\latinfont\fontsize{20}{26}\selectfont\bfseries THE ORDINARY OF HOLY MASS\par}
+  \vspace{0.12cm}
+  {\latinfont\large IN TRADITIONAL CANTONESE\\
+    TRANSLATION WITH ROMANLIZATION}\par
+  \vspace{0.12cm}
+  {\latinfont\small IN USE FOR THE CHURCH OF THE\\
+    DIOCESE OF HONG KONG AND MACAU}\par
+  \vspace{0.65cm}
+  {\color{rubricred}\rule{0.72\linewidth}{0.6pt}}\par
+  \vspace*{\fill}
+\end{center}
+\clearpage
+\pagecolor{white}
+\color{black}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  {\Large\bfseries\color{rubricred}ABOUT THIS BOOK}\par
+  \vspace{0.12cm}
+  {\large\bfseries\color{rubricred}關於本書}\par
+  \vspace{0.3cm}
+  {\color{covergold}\rule{0.38\linewidth}{0.5pt}}\par
+\end{center}
+\vspace{0.35cm}
+\noindent\makebox[\textwidth][c]{%
+\begin{minipage}{0.88\textwidth}
+  \small
+  \linespread{1.05}\selectfont
+  \setlength{\topsep}{0pt}
+  \setlength{\partopsep}{0pt}
+  \setlength{\parskip}{0.42\baselineskip}
+  This book presents the ordinary of the Roman Rite Mass in the Novus Ordo in Traditional Chinese, with Cantonese Jyutping printed beneath the Chinese text. It follows the celebration from the Introductory Rites through the Liturgy of the Word and the Liturgy of the Eucharist to the Concluding Rites.
+
+  It includes the principal prayers, acclamations, the people’s responses and liturgical rubrics. The Roman Canon (Eucharistic Prayer I) and Eucharistic Prayer II are included. Readings, chants and prayers proper to a particular day are omitted because they vary with the liturgical calendar.
+
+  With its Cantonese romanization and presentation of the prayers, responses and rubrics, this book can also serve as a practical aid for foreign priests who wish to learn how to celebrate the Holy Mass in Cantonese.
+
+  The cover’s reference to the Diocese of Hong Kong and Macau identifies the community named in the source text; it does not imply publication, review or approval by either diocese. This edition is privately prepared for personal reference and study. It is not an official liturgical book, is not intended for public celebrations of Mass, and does not replace the Roman Missal or Lectionary approved by the competent ecclesiastical authority.
+
+  \vspace{0.45cm}
+  本書以繁體中文呈現羅馬禮新禮彌撒的常用經文，並在中文經文下附上粵語拼音（粵拼）。全書依照彌撒程序編排，涵蓋進堂禮、聖道禮儀、感恩祭禮儀及禮成式。
+
+  本書收錄主要祈禱文、歡呼詞、信友答句及禮儀提示，並包括羅⾺正典（感恩經第一式）及感恩經第二式。讀經、歌詠和各日專用的經文隨禮儀日曆而異，因此不予收錄。
+
+  本書附有粵語拼音，並列出彌撒中的祈禱文、答句及禮儀提示，亦可作為外籍司鐸學習以粵語舉行彌撒的輔助教材。
+
+  封面提及香港及澳門兩地教區，是沿用來源文本所指的使用群體，並不表示本版本由任何一個教區出版、審閱或批准。本書為私人編製，僅供個人參考及研習；並非正式禮儀書，亦不供公開舉行彌撒時使用，不能取代主管教會當局批准使用的《羅馬彌撒經書》或《讀經集》。
+\end{minipage}%
+}
+\vspace*{\fill}
+\clearpage
+
+\rubricline{以下紅字禮儀提示說明動作及姿勢，僅供參考，並非誦讀經文；請依主管教會當局及本地禮規行事。}
+\zhheading{進堂禮 RITUS INITIALES}
+\jyutline{JEUN3 TONG4 LAI5}
+\rubricline{主祭偕同輔禮人員進堂，向祭台行禮；如有需要，向祭台奉香。全體劃十字聖號。}
+\zhline{\versicle 因⽗，及⼦，及聖神之名。}
+\jyutline{yan1 fu6, kap6 ji2, kap6 sing3 san4 ji1 ming4.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\zhline{\versicle 願主與你們同在。}
+\jyutline{yun6 jyu2 yu5 nei5 mun4 tung4 joi6.}
+\zhline{\response 也與你的⼼靈同在。}
+\jyutline{ya5 yu5 nei5 dik1 sam1 ling4 tung4 joi6.}
+\zhheading{懺悔禮 ACTUS PÆNITENTIALIS}
+\jyutline{CHAAM3 FUI3 LAI5}
+\rubricline{全體省察罪過，按禮儀誦念悔罪經；主祭祈求天主垂憐。}
+\zhline{\versicle 各位弟兄姊妹：現在我們⼤家認罪，虔誠的舉⾏聖祭。}
+\jyutline{gok3 wai2 dai6 hing1 ji2 mui6: yin6 joi6 ngo5 mun4 daai6 ga1 ying6 jeui6, kin4 sing4 dik1 geui2 hang4 sing3 jai3.}
+\latinheading{CONFÍTEOR}
+\zhline{我向全能的天主和各位兄弟姊妹，承認我在思、⾔、⾏為上的過失。}
+\jyutline{ngo5 heung3 chyun4 nang4 dik1 tin1 jyu2 wo4 gok3 wai2 hing1 dai6 ji2 mui6, sing4 ying6 ngo5 joi6 si1, yin4, hang4 wai4 seung5/seung6 dik1 gwo3 sat1.}
+\zhline{我罪，我罪，我的重罪。}
+\jyutline{ngo5 jeui6, ngo5 jeui6, ngo5 dik1 chung5 jeui6.}
+\zhline{為此，懇請終⾝童貞聖母瑪利亞，天使、聖⼈，和你們各位兄弟姊妹，為我祈求上主，我們的天主。}
+\jyutline{wai6 chi2, han2 cheng2 jung1 san1 tung4 jing1 sing3 mou5 ma5 lei6 a3, tin1 si3, sing3 yan4, wo4 nei5 mun4 gok3 wai2 hing1 dai6 ji2 mui6, wai6 ngo5 kei4 kau4 seung6 jyu2, ngo5 mun4 dik1 tin1 jyu2.}
+\zhline{\versicle 願全能的天主垂憐我們，赦免我們的罪，使我們得到永⽣。}
+\jyutline{yun6 chyun4 nang4 dik1 tin1 jyu2 seui4 lin4 ngo5 mun4, se3 min5 ngo5 mun4 dik1 jeui6, sai2 ngo5 mun4 dak1 dou2 wing5 sang1.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\latinheading{KÝRIE ELÉISON}
+\rubricline{主祭與信友交替誦念或詠唱。}
+\zhline{\versicle 上主，求您垂憐。}
+\jyutline{seung6 jyu2, kau4 nei5 seui4 lin4.}
+\zhline{\response 上主，求您垂憐。}
+\jyutline{seung6 jyu2, kau4 nei5 seui4 lin4.}
+\zhline{\versicle 基督，求您垂憐。}
+\jyutline{gei1 duk1, kau4 nei5 seui4 lin4.}
+\zhline{\response 基督，求您垂憐。}
+\jyutline{gei1 duk1, kau4 nei5 seui4 lin4.}
+\zhline{\versicle 上主，求您垂憐。}
+\jyutline{seung6 jyu2, kau4 nei5 seui4 lin4.}
+\zhline{\response 上主，求您垂憐。}
+\jyutline{seung6 jyu2, kau4 nei5 seui4 lin4.}
+\latinheading{GLÓRIA IN EXCÉLSIS DEO}
+\rubricline{主日及節日通常誦念或詠唱；將臨期和四旬期除外，並依當日禮規。}
+\zhline{天主在天受光榮。主愛的⼈在世享平安。}
+\jyutline{tin1 jyu2 joi6 tin1 sau6 gwong1 wing4. jyu2 oi3 dik1 yan4 joi6 sai3 heung2 ping4 on1.}
+\zhline{主、天主、天上的君王、全能的天主聖⽗，我們為了您無上的光榮，讚美您、稱頌您、朝拜您、顯揚您，感謝您。}
+\jyutline{jyu2, tin1 jyu2, tin1 seung6 dik1 gwan1 wong4, chyun4 nang4 dik1 tin1 jyu2 sing3 fu6, ngo5 mun4 wai6 liu5 nei5 mou4 seung5 dik1 gwong1 wing4, jaan3 mei5 nei5, ching1 jung6 nei5, jiu1 baai3 nei5, hin2 yeung2 nei5, gam2 je6 nei5.}
+\zhline{主、耶穌基督，獨⽣⼦；主、天主、天主的羔⽺，聖⽗之⼦；除免世罪者，求您垂憐我們。除免世罪者，求您俯聽我們的祈禱。}
+\jyutline{jyu2, ye4 sou1 gei1 duk1, duk6 sang1 ji2 ; jyu2, tin1 jyu2, tin1 jyu2 dik1 gou1 yeung4, sing3 fu6 ji1 ji2 ; cheui4 min5 sai3 jeui6 je2, kau4 nei5 seui4 lin4 ngo5 mun4. cheui4 min5 sai3 jeui6 je2, kau4 nei5 fu2 teng1 ngo5 mun4 dik1 kei4 tou2.}
+\zhline{坐在聖⽗之右者，求您垂憐我們；因為只有您是聖的，只有您是主，因為只有您是⾄⾼無上的。}
+\jyutline{cho5 joi6 sing3 fu6 ji1 yau6 je2, kau4 nei5 seui4 lin4 ngo5 mun4 ; yan1 wai6 ji2 yau5 nei5 si6 sing3 dik1, ji2 yau5 nei5 si6 jyu2, yan1 wai6 ji2 yau5 nei5 si6 ji3 gou1 mou4 seung5 dik1.}
+\zhline{耶穌基督，您和聖神，同享天主聖⽗的光榮。亞孟。}
+\jyutline{ye4 sou1 gei1 duk1, nei5 wo4 sing3 san4, tung4 heung2 tin1 jyu2 sing3 fu6 dik1 gwong1 wing4. a3 maang6.}
+\zhheading{集禱經 ORATIO}
+\jyutline{JAAP6 TOU2 GING1}
+\rubricline{主祭合掌邀請眾人祈禱，繼而張開雙手誦念集禱經；信友以「亞孟」作答。}
+\zhline{\versicle 請眾同禱。}
+\jyutline{cheng2 jung3 tung4 tou2.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\zhheading{聖道禮儀 LITURGIA VERBI}
+\jyutline{SING3 DOU6 LAI5 YI4}
+\rubricline{讀經員從讀經台宣讀讀經。每篇讀經後，信友以「感謝天主」作答；主日及節日通常有第二篇讀經，隨後詠唱福音前歡呼。}
+\zhline{宣讀員：上主的話。}
+\jyutline{seung6 jyu2 dik1 wa6.}
+\zhline{\response 感謝天主。}
+\jyutline{gam2 je6 tin1 jyu2.}
+\zhheading{宣讀福⾳ EVANGELIUM}
+\jyutline{SYUN1 DUK6 FUK1 YAM1}
+\rubricline{宣讀福音時全體站立。執事或主祭到讀經台；如用香，先向福音書奉香。主祭在福音書上劃十字，主祭及信友再於額、口、胸前劃十字。}
+\latinheading{MUNDA COR MEUM}
+\rubricline{主祭在宣讀福音前，私下誦念以下祈禱。}
+\zhline{全能的天主，求您使我誠⼼誠意，恭讀您的福⾳。}
+\jyutline{chyun4 nang4 dik1 tin1 jyu2, kau4 nei5 sai2 ngo5 sing4 sam1 sing4 yi3, gung1 duk6 nei5 dik1 fuk1 yam1.}
+\zhline{\versicle 願主與你們同在。}
+\jyutline{yun6 jyu2 yu5 nei5 mun4 tung4 joi6.}
+\zhline{\response 也與你的⼼靈同在。}
+\jyutline{ya5 yu5 nei5 dik1 sam1 ling4 tung4 joi6.}
+\zhline{\versicle 恭讀聖...福⾳。}
+\jyutline{gung1 duk6 sing3 N. fuk1 yam1.}
+\zhline{\response 也與你的⼼靈同在。}
+\jyutline{jyu2, yun6 gwong1 wing4 gwai1 yu1 nei5.}
+\zhline{\versicle 上主的話。}
+\jyutline{seung6 jyu2 dik1 wa6.}
+\zhline{\response 基督，我們讚美您。}
+\jyutline{gei1 duk1, ngo5 mun4 jaan3 mei5 nei5}
+\latinheading{PER EVANGÉLICA DICTA}
+\rubricline{福音後，主祭親吻福音書，並私下誦念以下祈禱。}
+\zhline{願所讀的福⾳，使我們改過遷善。}
+\jyutline{yun6 so2 duk6 dik1 fuk1 yam1, sai2 ngo5 mun4 goi2 gwo3 chin1 sin6.}
+\latinheading{CREDO IN UNUM DEUM}
+\rubricline{講道後，主日及隆重節日按禮規誦念信經。}
+\zhline{我信唯⼀的天主。全能的聖⽗，天地萬物，無論有形無形，都是祂所創造的。}
+\jyutline{ngo5 seun3 wai4 yat1 dik1 tin1 jyu2. chyun4 nang4 dik1 sing3 fu6, tin1 dei6 maan6 mat6, mou4 leun6 yau5 ying4 mou4 ying4, dou1 si6 ta1 so2 chong3 jou6 dik1.}
+\zhline{我信唯⼀的主、耶穌基督、天主的獨⽣⼦。祂在萬世之前，由聖⽗所⽣}
+\jyutline{ngo5 seun3 wai4 yat1 dik1 jyu2, ye4 sou1 gei1 duk1, tin1 jyu2 dik1 duk6 sang1 ji2.ta1 joi6 maan6 sai3 ji1 chin4, yau4 sing3 fu6 so2 sang1.}
+\zhline{祂是出⾃天主的天主，出⾃光明的光明，出⾃真天主的真天主。}
+\jyutline{ta1 si6 cheut1 ji6 tin1 jyu2 dik1 tin1 jyu2, cheut1 ji6 gwong1 ming4 dik1 gwong1 ming4, cheut1 ji6 jan1 tin1 jyu2 dik1 jan1 tin1 jyu2.}
+\zhline{祂是聖⽗所⽣，⽽⾮聖⽗所造，與聖⽗同性同體，萬物是藉著祂⽽造成的。}
+\jyutline{ta1 si6 sing3 fu6 so2 sang1, yi4 fei1 sing3 fu6 so2 jou6, yu5 sing3 fu6 tung4 sing3 tung4 tai2, maan6 mat6 si6 jik6 jeuk3 ta1 yi4 jou6 sing4 dik1.}
+\zhline{祂為了我們⼈類，並為了我們的得救，從天降下。}
+\jyutline{ta1 wai6 liu5 ngo5 mun4 yan4 leui6, bing6 wai6 liu5 ngo5 mun4 dik1 dak1 gau3, chung4 tin1 gong3 ha6.}
+\zhline{祂因聖神由童貞瑪利亞取得⾁軀，⽽成為⼈。}
+\jyutline{ta1 yan1 sing3 san4 yau4 tung4 jing1 ma5 lei6 a3 cheui2 dak1 yuk6 keui1, yi4 sing4 wai4 yan4.}
+\zhline{祂在般雀⽐拉多執政時，為我們被釘在⼗字架上，受難⽽被埋葬。}
+\jyutline{ta1 joi6 bun1 jeuk2 bei2 laai1 do1 jap1 jing3 si4, wai6 ngo5 mun4 bei6 deng1 joi6 sap6 ji6 ga3 seung6, sau6 naan4 yi4 bei6 maai4 jong3.}
+\zhline{祂正如聖經所載，第三⽇復活了。祂升了天，坐在聖⽗的右邊。}
+\jyutline{ta1 jing3 yu4 sing3 ging1 so2 joi3, dai6 saam1 yat6 fuk6 wut6 liu5. ta1 sing1 liu5 tin1, cho5 joi6 sing3 fu6 dik1 yau6 bin1.}
+\zhline{祂還要光榮地降來，審判⽣者死者，祂的神國萬世無彊。}
+\jyutline{ta1 waan4 yiu3 gwong1 wing4 dei6 gong3 loi4, sam2 pun3 sang1 je2 sei2 je2, ta1 dik1 san4 gwok3 maan6 sai3 mou4 geung1.}
+\zhline{我信聖神，祂是主及賦予⽣命者，由聖⽗聖⼦所共發。}
+\jyutline{ngo5 seun3 sing3 san4, ta1 si6 jyu2 kap6 fu3 yu6 sang1 ming6 je2, yau4 sing3 fu6 sing3 ji2 so2 gung6 faat3.}
+\zhline{祂和聖⽗聖⼦，同受欽崇，同享光榮，祂曾藉先知們發⾔。}
+\jyutline{ta1 wo4 sing3 fu6 sing3 ji2, tung4 sau6 yam1 sung4, tung4 heung2 gwong1 wing4, ta1 chang4 jik6 sin1 ji1 mun4 faat3 yin4.}
+\zhline{我信唯⼀、⾄聖、⾄公、從宗徒傳下來的教會。}
+\jyutline{ngo5 seun3 wai4 yat1, ji3 sing3, ji3 gung1, chung4 jung1 tou4 chyun4 ha6 loi4 dik1 gaau3 wui2.}
+\zhline{我承認赦罪的聖洗，只有⼀個。}
+\jyutline{ngo5 sing4 ying6 se3 jeui6 dik1 sing3 sai2, ji2 yau5 yat1 go3.}
+\zhline{我期待死⼈的復活，及來世的⽣命。亞孟。}
+\jyutline{ngo5 kei4 doi6 sei2 yan4 dik1 fuk6 wut6, kap6 loi4 sai3 dik1 sang1 ming6. a3 maang6.}
+\zhheading{聖祭禮儀 LITURGIA EUCHARISTICA}
+\jyutline{SING3 JAI3 LAI5 YI4}
+\rubricline{信友奉上餅酒等禮品。主祭舉起餅和酒奉獻；執事或主祭把少量水注入酒中。}
+\zhline{\versicle 上主，萬有的天主，您賜給我們⾷糧，我們讚美您；我們將⼤地和⼈⼒的產物，呈獻給您，使成為我們的⽣命之糧。}
+\jyutline{seung6 jyu2, maan6 yau5 dik1 tin1 jyu2, nei5 chi3 kap1 ngo5 mun4 sik6 leung4, ngo5 mun4 jaan3 mei5 nei5; ngo5 mun4 jeung1 daai6 dei6 wo4 yan4 lik6 dik1 chaan2 mat6, ching4 hin3 kap1 nei5, sai2 sing4 wai4 ngo5 mun4 dik1 sang1 ming6 ji1 leung4.}
+\zhline{\response 基督，我們讚美您。}
+\jyutline{yun6 tin1 jyu2 wing5 sau6 jaan3 mei5.}
+\latinheading{PER HUIUS AQUÆ}
+\rubricline{執事或主祭把少量水注入酒中；主祭私下誦念以下祈禱。}
+\zhline{酒⽔的攙合，象徵天主取了我們的⼈性，願我們也分享基督的天主性。}
+\jyutline{jau2 seui2 dik1 chaam1 hap6, jeung6 jing1 tin1 jyu2 cheui2 liu5 ngo5 mun4 dik1 yan4 sing3, yun6 ngo5 mun4 ya5 fan1 heung2 gei1 duk1 dik1 tin1 jyu2 sing3.}
+\zhline{\versicle 上主，萬有的天主，您賜給我們飲品，我們讚美您；我們將這葡萄酒，呈獻給您，使成為我們的精神飲品。}
+\jyutline{seung6 jyu2, maan6 yau5 dik1 tin1 jyu2, nei5 chi3 kap1 ngo5 mun4 yam2 ban2, ngo5 mun4 jaan3 mei5 nei5; ngo5 mun4 jeung1 je5 pou4 tou4 jau2, ching4 hin3 kap1 nei5, sai2 sing4 wai4 ngo5 mun4 dik1 jing1 san4 yam2 ban2.}
+\zhline{\response 願天主永受讚美。}
+\jyutline{yun6 tin1 jyu2 wing5 sau6 jaan3 mei5.}
+\latinheading{IN SPÍRITU HUMILITÁTIS}
+\rubricline{主祭私下誦念以下祈禱。}
+\zhline{上主，我們懷著謙遜和痛悔的⼼情，今天在您⾯前，舉⾏祭祀，求您悅納。}
+\jyutline{seung6 jyu2, ngo5 mun4 waai4 jeuk3 him1 seun3 wo4 tung3 fui3 dik1 sam1 ching4, gam1 tin1 joi6 nei5 min6 chin4, geui2 hang4 jai3 ji6, kau4 nei5 yut6 naap6.}
+\latinheading{LAVA ME DÓMINE}
+\rubricline{主祭在祭台旁洗手時，私下誦念以下祈禱。}
+\zhline{上主，求您洗淨我的罪污，滌除我的愆尤。}
+\jyutline{seung6 jyu2, kau4 nei5 sai2 jeng6 ngo5 dik1 jeui6 wu1, dik6 cheui4 ngo5 dik1 hin1 yau4.}
+\zhline{\versicle 各位弟兄姊妹，請你們祈禱，望全能的天主聖⽗，收納我和你們共同奉獻的聖祭。}
+\jyutline{gok3 wai2 dai6 hing1 ji2 mui6, cheng2 nei5 mun4 kei4 tou2, mong6 chyun4 nang4 dik1 tin1 jyu2 sing3 fu6, sau1 naap6 ngo5 wo4 nei5 mun4 gung6 tung4 fung6 hin3 dik1 sing3 jai3.}
+\zhline{\response 望上主從您的⼿中，收納這個聖祭，為讚美並光榮祂的聖名，也為我們和祂整個聖教會的益處。}
+\jyutline{mong6 seung6 jyu2 chung4 nei5 dik1 sau2 jung1, sau1 naap6 je5 go3 sing3 jai3, wai6 jaan3 mei5 bing6 gwong1 wing4 ta1 dik1 sing3 ming4, ya5 wai6 ngo5 mun4 wo4 ta1 jing2 go3 sing3 gaau3 wui2 dik1 yik1 chyu5.}
+\zhheading{獻禮經 SECRETA}
+\jyutline{HIN3 LAI5 GING1}
+\rubricline{主祭洗手，私下祈禱；轉向信友邀請祈禱後，誦念獻禮經。}
+\zhheading{頌謝詞 PRÆFATIO}
+\jyutline{JUNG6 JE6 CHI4}
+\rubricline{主祭張開雙手誦念本日頌謝詞。}
+\zhline{\versicle 願主與你們同在。}
+\jyutline{yun6 jyu2 yu5 nei5 mun4 tung4 joi6.}
+\zhline{\response 也與你的⼼靈同在。}
+\jyutline{ya5 yu5 nei5 dik1 sam1 ling4 tung4 joi6.}
+\zhline{\versicle 請舉⼼向上。}
+\jyutline{cheng2 geui2 sam1 heung3 seung6.}
+\zhline{\response 我們全⼼歸向上主。}
+\jyutline{ngo5 mun4 chyun4 sam1 gwai1 heung3 seung6 jyu2.}
+\zhline{\versicle 請眾感謝主、我們的天主。}
+\jyutline{cheng2 jung3 gam2 je6 jyu2, ngo5 mun4 dik1 tin1 jyu2.}
+\zhline{\response 這是理所當然的。}
+\jyutline{je5 si6 lei5 so2 dong1 yin4 dik1.}
+\latinheading{SANCTUS ET BENEDICTUS}
+\rubricline{全體一同誦念或詠唱。}
+\zhline{聖、聖、聖、上主、萬有的主，您的光榮充滿天地。歡呼之聲，響徹雲霄。}
+\jyutline{sing3, sing3, sing3, seung6 jyu2, maan6 yau5 dik1 jyu2, nei5 dik1 gwong1 wing4 chung1 mun5 tin1 dei6. fun1 fu1 ji1 seng1, heung2 chit3 wan4 siu1.}
+\zhline{奉主名⽽來的，當受讚美。歡呼之聲，響徹雲霄。}
+\jyutline{fung6 jyu2 ming4 yi4 loi4 dik1, dong3 sau6 jaan3 mei5. fun1 fu1 ji1 seng1, heung2 chit3 wan4 siu1.}
+\zhheading{羅⾺正典 CANON ROMANUS}
+\jyutline{LO4 MA5 JING3 DIN2}
+\rubricline{主祭張開雙手祈禱。祝聖餅酒時，按禮儀舉起聖體及聖爵，向信友展示後跪拜。}
+\latinheading{TE ÍGITUR}
+\zhline{⾄仁慈的聖⽗，我們因着您的聖⼦，我們的主耶穌基督，懇求您收納並降福 \redcross{} 這些禮物、這些獻儀、這些神聖無玷的祭品。}
+\jyutline{ji3 yan4 chi4 dik1 sing3 fu6, ngo5 mun4 yan1 jeuk3 nei5 dik1 sing3 ji2, ngo5 mun4 dik1 jyu2 ye4 sou1 gei1 duk1, han2 kau4 nei5 sau1 naap6 bing6 gong3 fuk1 je5 se1 lai5 mat6, je5 se1 hin3 yi4, je5 se1 san4 sing3 mou4 dim3 dik1 jai3 ban2.}
+\latinheading{IN PRIMIS}
+\zhline{我們將它奉獻給您，⾸先是為您的聖⽽公教會：求您在全球各地安定守護它、團結治理它。同時，也為您的僕⼈我們的教宗良，和我們的主教斯德望，以及所有崇奉真道，忠於⼤公和宗徒信仰的⼈們。}
+\jyutline{ngo5 mun4 jeung1 ta1 fung6 hin3 kap1 nei5, sau2 sin1 si6 wai6 nei5 dik1 sing3 yi4 gung1 gaau3 wui2: kau4 nei5 joi6 chyun4 kau4 gok3 dei6 on1 ding6 sau2 wu6 ta1, tyun4 git3 ji6 lei5 ta1. tung4 si4, ya5 wai6 nei5 dik1 buk6 yan4 ngo5 mun4 dik1 gaau3 jung1 leung4, wo4 ngo5 mun4 dik1 jyu2 gaau3 si1 dak1 mong6, yi5 kap6 so2 yau5 sung4 fung6 jan1 dou6, jung1 yu1 daai6 gung1 wo4 jung1 tou4 seun3 yeung5 dik1 yan4 mun4.}
+\latinheading{MEMÉNTO DÓMINE}
+\rubricline{主祭默念所紀念者的名字，並為在場信友及奉獻者祈禱。}
+\zhline{主，求您垂念您的僕婢，和所有在場的⼈，他們的信德和虔誠，是您所深知的。我們為他們，或他們為⾃⼰和親友，將這讚頌之祭奉獻給您，以獲得他們靈魂的救贖，及所希望的⾝⼼安全；他們並向您，永⽣真實的天主，呈獻⾃⼰的⼼願。}
+\jyutline{jyu2, kau4 nei5 seui4 nim6 nei5 dik1 buk6 pei5, wo4 so2 yau5 joi6 cheung4 dik1 yan4, ta1 mun4 dik1 seun3 dak1 wo4 kin4 sing4, si6 nei5 so2 sam1 ji1 dik1. ngo5 mun4 wai6 ta1 mun4, waak6 ta1 mun4 wai6 ji6 gei2 wo4 chan1 yau5, jeung1 je5 jaan3 jung6 ji1 jai3 fung6 hin3 kap1 nei5, yi5 wok6 dak1 ta1 mun4 ling4 wan4 dik1 gau3 suk6, kap6 so2 hei1 mong6 dik1 san1 sam1 on1 chyun4 ; ta1 mun4 bing6 heung3 nei5, wing5 ang1 jan1 sat6 dik1 tin1 jyu2, ching4 hin3 ji6 gei2 dik1 sam1 yun6.}
+\latinheading{COMMUNICÁNTES}
+\zhline{我們聯合在⼀起，⾸先紀念卒世童貞榮福瑪利亞，我們的主耶穌基督天主之母，並紀念聖母的淨配聖若瑟，及您的聖宗徒和殉道者：伯多祿和保祿、安德肋、雅各伯、若望、多默、雅各伯、斐理伯、巴爾多祿茂、瑪竇、西滿和達陡：理諾、格來多、格來孟多、西斯多、⾼爾乃略、西彼廉、⽼楞佐、克利叟⾼尼、若望和保祿、葛斯默和達彌盎，以及所有聖⼈；藉他們的功勞和祈禱，求賜我們在⼀切境遇中，蒙受您的護祐。因我們的主基督。亞孟。}
+\jyutline{ngo5 mun4 lyun4 hap6 joi6 yat1 hei2, sau2 sin1 gei2 nim6 jeut1 sai3 tung4 jing1 wing4 fuk1 ma5 lei6 a3, ngo5 mun4 dik1 jyu2 ye4 sou1 gei1 duk1 tin1 jyu2 ji1 mou5, bing6 gei2 nim6 sing3 mou5 dik1 jing6 pui3 sing3 yeuk6 sat1, kap6 nei5 dik1 sing3 jung1 tou4 wo4 seun1 dou6 je2: baak3 do1 luk6 wo4 bou2 luk6, on1 dak1 laak6 nga5 gok3 baak3, yeuk6 mong6, do1 mak6, nga5 gok3 baak3, fei2 lei5 baak3, ba1 yi5 do1 luk6 mau6, ma5 dau3, sai1 mun5 wo4 daat6 dau2: lei5 nok6, gaak3 loi4 do1, gaak3 loi4 maang6 do1, sai1 si1 do1, gou1 yi5 naai5 leuk6, sai1 bei2 lim4, lou5 ling4 jo3, hak1 lei6 sau2 gou1 nei4, yeuk6 mong6 wo4 bou2 luk6, got3 si1 mak6 wo4 daat6 nei4 ong3, yi5 kap6 so2 yau5 sing3 yan4 ; jik6 ta1 mun4 dik1 gung1 lou4 wo4 kei4 tou2, kau4 chi3 ngo5 mun4 joi6 yat1 chai3 ging2 yu6 jung1, mung4 sau6 nei5 dik1 wu6 yau6. yan1 ngo5 mun4 dik1 jyu2 gei1 duk1. a3 maang6.}
+\latinheading{HANC ÍGITUR}
+\rubricline{主祭將雙手覆在祭品上祈禱。}
+\zhline{主，所以我們懇求您，惠然收納，您的僕⼈和您全家所奉獻的這項禮品，使我們⼀⽣平安度⽇，脫免永罰，並得列⼊您簡選的⼈群中。因我們的主基督。亞孟。}
+\jyutline{jyu2, so2 yi5 ngo5 mun4 han2 kau4 nei5, wai6 yin4 sau1 naap6, nei5 dik1 buk6 yan4 wo4 nei5 chyun4 ga1 so2 fung6 hin3 dik1 je5 hong6 lai5 ban2, sai2 ngo5 mun4 yat1 saang1 ping4 on1 dou6 yat6, tyut3 min5 wing5 fat6, bing6 dak1 lit6 yap6 nei5 gaan2 syun2 dik1 yan4 kwan4 jung1. yan1 ngo5 mun4 dik1 jyu2 gei1 duk1. a3 maang6.}
+\latinheading{QUAM OBLATIÓNEM}
+\zhline{天主，我們懇求您，降福、接受、嘉納這個祭獻，使成為完美⽽可歆饗的，為給我們變成您鍾愛之⼦，我們的主耶穌基督的聖體聖⾎。}
+\jyutline{tin1 jyu2, ngo5 mun4 han2 kau4 nei5, gong3 fuk1, jip3 sau6, ga1 naap6 je5 go3 jai3 hin3, sai2 sing4 wai6 yun4 mei5 yi4 ho2 yam1 heung2 dik1, wai6 kap1 ngo5 mun4 bin3 sing4 nei5 jung1 oi3 ji1 ji2, ngo5 mun4 dik1 jyu2 ye4 sou1 gei1 duk1 dik1 sing3 tai2 sing3 hyut3.}
+\latinheading{QUI PRÍDIE}
+\rubricline{主祭拿起餅，稍稍舉起並俯身，誦念祝聖經文；然後向信友展示聖體，放回祭盤並跪拜。}
+\zhline{祂在受難的前⼣，把麵餅拿在祂神聖⽽可敬的⼿中，舉⽬向天，仰望您，祂的全能天主聖⽗，感謝讚頌您，把麵餅分開，交給祂的⾨徒說：}
+\jyutline{ta1 joi6 sau6 naan4 dik1 chin4 jik6, ba2 min6 beng2 na2 joi6 ta1 san4 sing3 yi4 ho2 ging3 dik1 sau2 jung1, geui2 muk6 heung3 tin1, yeung5 mong6 nei5, ta1 dik1 chyun4 nang4 tin1 jyu2 sing3 fu6, gam2 je6 jaan3 jung6 nei5, ba2 min6 beng2 fan1 hoi1, gaau1 kap1 ta1 dik1 mun4 tou4 syut3:}
+\zhline{你們⼤家拿去吃：}
+\jyutline{NEI5 MUN4 DAAI6 GA1 NA2 HEUI3 HEK3:}
+\zhline{這就是我的⾝體。}
+\jyutline{JE5 JAU6 SI6 NGO5 DIK1 SAN1 TAI2.}
+\zhline{將為你們⽽犧牲。}
+\jyutline{JEUNG1 WAI6 NEI5 MUN4 YI4 HEI1 SANG1.}
+\latinheading{SÍMILI MODO}
+\rubricline{主祭拿起聖爵，稍稍舉起並俯身，誦念祝聖經文；然後向信友展示聖爵，放回聖體布上並跪拜。}
+\zhline{晚餐後，祂同樣把這珍貴的杯拿在祂神聖⽽可敬的⼿中，又感謝讚頌您，交給祂的⾨徒說：}
+\jyutline{maan5 chaan1 hau6, ta1 tung4 yeung6 ba2 je5 jan1 gwai3 dik1 bui1 na2 joi6 ta1 san4 sing3 yi4 ho2 ging3 dik1 sau2 jung1, yau6 gam2 je6 jaan3 jung6 nei5, gaau1 kap1 ta1 dik1 mun4 tou4 syut3:}
+\zhline{你們⼤家拿去喝：}
+\jyutline{NEI5 MUN4 DAAI6 GA1 NA2 HEUI3 HOT3:}
+\zhline{這⼀杯就是我的⾎，}
+\jyutline{JE5 YAT1 BUI1 JAU6 SI6 NGO5 DIK1 HYUT3,}
+\zhline{新⽽永久的盟約之⾎，}
+\jyutline{SAN1 YI4 WING5 GAU2 DIK1 MANG4 YEUK3 JI1 HYUT3,}
+\zhline{將為你們和眾⼈傾流，}
+\jyutline{JEUNG1 WAI6 NEI5 MUN4 WO4 JUNG3 YAN4 KING1 LAU4,}
+\zhline{以赦免罪惡。}
+\jyutline{YI5 SE3 MIN5 JEUI6 OK3.}
+\zhline{你們要為紀念我⽽舉⾏這事。}
+\jyutline{NEI5 MUN4 YIU3 WAI6 GEI2 NIM6 NGO5 YI4 GEUI2 HANG4}
+\jyutline{JE5 SI6.}
+\zhline{\versicle 信德的奧蹟：}
+\jyutline{seun3 dak1 dik1 ou3 jik1:}
+\zhline{\response 基督，我們傳報您的聖死，我們歌頌您的復活，我們期待您光榮地來臨。}
+\jyutline{gei1 duk1, ngo5 mun4 chyun4 bou3 nei5 dik1 sing3 sei2, ngo5 mun4 go1 jung6 nei5 dik1 fuk6 wut6, ngo5 mun4 kei4 doi6 nei5 gwong1 wing4 dei6 loi4 lam4.}
+\latinheading{UNDE ET MÉMORES}
+\zhline{上主，因此我們作您僕⼈的，和您的神聖⼦民，紀念您的聖⼦、我們的主基督神聖的苦難，和祂從死者中的復活，以及光榮的升天；從您賜給我們的恩物中，把純潔的犧牲、神聖的犧牲、無玷的犧牲：永⽣的神糧，和永恆救恩的爵杯，奉獻於您尊威臺前。}
+\jyutline{seung6 jyu2, yan1 chi2 ngo5 mun4 jok3 nei5 buk6 yan4 dik1, wo4 nei5 dik1 san4 sing3 ji2 man4, gei2 nim6 nei5 dik1 sing3 ji2, ngo5 mun4 dik1 jyu2 gei1 duk1 san4 sing3 dik1 fu2 naan4, wo4 ta1 chung4 sei2 je2 jung3 dik1 fuk6 wut6, yi5 kap6 gwong1 wing4 dik1 sing1 tin1; chung4 nei5 chi3 kap1 ngo5 mun4 dik1 yan1 mat6 jung1, ba2 seun4 git3 dik1 hei1 sang1, san4 sing3 dik1 hei1 sang1, mou4 dim3 dik1 hei1 sang1 : wing5 saang1 dik1 san4 leung4, wo4 wing5 hang4 gau3 yan1 dik1 jeuk3 bui1, fung6 hin3 yu1 nei5 jyun1 wai1 toi4 chin4.}
+\latinheading{SUPRA QUÆ PROPÍTIO}
+\zhline{求您慈祥地垂視這些祭品，並欣然予以接受，就如您曾接受了您的義僕亞伯爾的祭品、我們聖祖亞巴郎的祭獻，和您的⼤司祭默爾基塞德所奉獻給您的：聖潔的祭品，無玷的犧牲。}
+\jyutline{kau4 nei5 chi4 cheung4 dei6 seui4 si6 je5 se1 jai3 ban2, bing6 yan1 yin4 yu6 yi5 jip3 sau6, jau6 yu4 nei5 chang4 jip3 sau6 liu5 nei5 dik1 yi6 buk6 a3 baak3 yi5 dik1 jai3 ban2, ngo5 mun4 sing3 jou2 a3 ba1 long4 dik1 jai3 hin3, wo4 nei5 dik1 daai6 si1 jai3 mak6 yi5 gei1 sak1 dak1 so2 fung6 hin3 kap1 nei5 dik1: sing3 git3 dik1 jai3 ban2, mou4 dim3 dik1 hei1 sang1.}
+\latinheading{SÚPPLICES TE ROGÁMUS}
+\zhline{全能的天主，我們懇切求您命您的聖天使，將這祭品捧到您⾄⾼的祭台上，呈獻於您神聖的尊威台前：賜我們凡參與這祭獻的，在領到您聖⼦的聖體聖⾎之後，得以充滿⼀切天恩和聖寵。因我們的主基督。亞孟。}
+\jyutline{chyun4 nang4 dik1 tin1 jyu2, ngo5 mun4 han2 chit3 kau4 nei5 meng6 nei5 dik1 sing3 tin1 si3, jeung1 je5 jai3 ban2 pung2 dou3 nei5 ji3 gou1 dik1 jai3 toi2 seung6, ching4 hin3 yu1 nei5 san4 sing3 dik1 jyun1 wai1 toi2 chin4 : chi3 ngo5 mun4 faan4 chaam1 yu5 je5 jai3 hin3 dik1, joi6 leng5 dou3 nei5 sing3 ji2 dik1 sing3 tai2 sing3 hyut3 ji1 hau6, dak1 yi5 chung1 mun5 yat1 chai3 tin1 yan1 wo4 sing3 chung2. yan1 ngo5 mun4 dik1 jyu2 gei1 duk1. a3 maang6.}
+\latinheading{MEMÉNTO ÉTIAM}
+\rubricline{主祭默念所紀念亡者的名字，並為亡者祈禱。}
+\zhline{主，求您也垂念您的僕婢，他們保持着信德，先我們⽽去，現正在安眠休息。主，我們求您賞賜他們及所有安息於基督懷中的⼈，⼀個清涼、光明和安寧的處所。因我們的主基督。亞孟。}
+\jyutline{jyu2, kau4 nei5 ya5 seui4 nim6 nei5 dik1 buk6 pei5, ta1 mun4 bou2 chi4 jeuk3 seun3 dak1, sin1 ngo5 mun4 yi4 heui3, yin6 jing3 joi6 on1 min4 yau1 sik1. jyu2, ngo5 mun4 kau4 nei5 seung2 chi3 ta1 mun4 kap6 so2 yau5 on1 sik1 yu1 gei1 duk1 waai4 jung3 dik1 yan4, yat1 go3 ching1 leung4, gwong1 ming4 wo4 on1 ning4 dik1 chyu3 so2. yan1 ngo5 mun4 dik1 jyu2 gei1 duk1. a3 maang6.}
+\latinheading{NOBIS QUOQUE PECCATÓRIBUS}
+\zhline{⾄於您的僕役我們罪⼈，依恃您無限的仁慈，求您惠賜我們加⼊您的聖宗徒及殉道者的團體：即同若翰、斯德望、瑪弟亞、巴爾納伯、依納爵、亞⼒⼭、瑪爾柴利諾、伯多祿、斐利其⼤、伯爾伯都阿、亞加⼤、路濟亞、依搦斯、則濟利亞、亞納斯⼤西亞、以及您的諸聖；求您不要看我們的功勞，但按您的寬容好施，恩准我們加⼊諸聖的⾏列。因我們的主基督。}
+\jyutline{ji3 yu1 nei5 dik1 buk6 yik6 ngo5 mun4 jeui6 yan4, yi1 chi5 nei5 mou4 haan6 dik1 yan4 chi4, kau4 nei5 wai6 chi3 ngo5 mun4 ga1 yap6 nei5 dik1 sing3 jung1 tou4 kap6 seun1 dou6 je2 dik1 tyun4 tai2 : jik1 tung4 yeuk6 hon6, si1 dak1 mong6, ma5 dai6 a3, ba1 yi5 naap6 baak3, yi1 naap6 jeuk3, a3 lik6 saan1, ma5 yi5 chaai4 lei6 nok6, baak3 do1 luk6, fei2 lei6 kei4 daai6, baak3 yi5 baak3 dou1 a3, a3 ga1 daai6, lou6 jai3 a3, yi1 nik1 si1, jak1 jai3 lei6 a3, a3 naap6 si1 daai6 sai1 a3, yi5 kap6 nei5 dik1 jyu1 sing3 ; kau4 nei5 bat1 yiu3 hon1 ngo5 mun4 dik1 gung1 lou4, daan6 on3 nei5 dik1 fun1 yung4 hou2 si1, yan1 jeun2 ngo5 mun4 ga1 yap6 jyu1 sing3 dik1 hong4 lit6. yan1 ngo5 mun4 dik1 jyu2 gei1 duk1.}
+\latinheading{PER QUEM HÆC ÓMNIA}
+\rubricline{主祭舉起聖體及聖爵。}
+\zhline{主，您藉着聖⼦，不停地創造、聖化、滋⽣、降福這⼀切美好之物⽽賜給我們。}
+\jyutline{jyu2, nei5 jik6 jeuk3 sing3 ji2, bat1 ting4 dei6 chong3 jou6, sing3 fa3, ji1 sang1, gong3 fuk1 je5 yat1 chai3 mei5 hou2 ji1 mat6 yi4 chi3 kap1 ngo5 mun4.}
+\zhline{\versicle 藉着基督，偕同基督，在基督內，⼀切崇敬和榮耀歸於您，全能的天主聖⽗，及與您同體的聖神，世世無窮。}
+\jyutline{jik6 jeuk3 gei1 duk1, gaai1 tung4 gei1 duk1, joi6 gei1 duk1 noi6, yat1 chai3 sung4 ging3 wo4 wing4 yiu6 gwai1 yu1 nei5, chyun4 nang4 dik1 tin1 jyu2 sing3 fu6, kap6 yu5 nei5 tung4 tai2 dik1 sing3 san4, sai3 sai3 mou4 kung4.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\zhheading{感恩經第⼆式 PREX EUCHARISTICA II}
+\jyutline{GAM2 YAN1 GING1 DAI6 YI6 SIK1}
+\rubricline{主祭張開雙手祈禱；祝聖餅酒時，按禮儀舉起聖體及聖爵，向信友展示後跪拜。}
+\latinheading{VERE SANCTUS ES DÓMINE}
+\zhline{上主，您實在是神聖的，您是⼀切聖德的根源。}
+\jyutline{seung6 jyu2, nei5 sat6 joi6 si6 san4 sing3 dik1, nei5 si6 yat1 chai3 sing3 dak1 dik1 gan1 yun4.}
+\latinheading{HÆC ERGO DONA QUǼSUMUS}
+\zhline{因此，我們求您派遣聖神，祝聖這些禮品，使成為我們的主耶穌基督的 \redcross{} 聖體聖⾎。}
+\jyutline{yan1 chi2, ngo5 mun4 kau4 nei5 paai3 hin2 sing3 san4, juk1 sing3 je5 se1 lai5 ban2, sai2 sing4 wai4 ngo5 mun4 dik1 jyu2 ye4 sou1 gei1 duk1 dik1 sing3 tai2 sing3 hyut3.}
+\latinheading{QUI CUM PASSIÓNI}
+\rubricline{主祭拿起餅，稍稍舉起並俯身，誦念祝聖經文；然後向信友展示聖體，放回祭盤並跪拜。}
+\zhline{祂⽢願捨⾝受難時，拿起麵餅，感謝了，分開、交給祂的⾨徒說：}
+\jyutline{ta1 gam1 yun6 se2 san1 sau6 naan4 si4, na2 hei2 min6 beng2, gam2 je6 liu5, fan1 hoi1, gaau1 kap1 ta1 dik1 mun4 tou4 syut3 :}
+\zhline{你們⼤家拿去吃：}
+\jyutline{NEI5 MUN4 DAAI6 GA1 NA2 HEUI3 HEK3:}
+\zhline{這就是我的⾝體。}
+\jyutline{JE5 JAU6 SI6 NGO5 DIK1 SAN1 TAI2.}
+\zhline{將為你們⽽犧牲。}
+\jyutline{JEUNG1 WAI6 NEI5 MUN4 YI4 HEI1 SANG1.}
+\latinheading{SÍMILI MODO}
+\rubricline{主祭拿起聖爵，稍稍舉起並俯身，誦念祝聖經文；然後向信友展示聖爵，放回聖體布上並跪拜。}
+\zhline{晚餐後，祂同樣拿起杯，又感謝了，交給祂的⾨徒說：}
+\jyutline{maan5 chaan1 hau6, ta1 tung4 yeung6 na2 hei2 bui1, yau6 gam2 je6 liu5, gaau1 kap1 ta1 dik1 mun4 tou4 syut3:}
+\zhline{你們⼤家拿去喝：}
+\jyutline{NEI5 MUN4 DAAI6 GA1 NA2 HEUI3 HOT3:}
+\zhline{這⼀杯就是我的⾎，}
+\jyutline{JE5 YAT1 BUI1 JAU6 SI6 NGO5 DIK1 HYUT3,}
+\zhline{新⽽永久的盟約之⾎，}
+\jyutline{SAN1 YI4 WING5 GAU2 DIK1 MANG4 YEUK3 JI1 HYUT3,}
+\zhline{將為你們和眾⼈傾流，}
+\jyutline{JEUNG1 WAI6 NEI5 MUN4 WO4 JUNG3 YAN4 KING1 LAU4,}
+\zhline{以赦免罪惡。}
+\jyutline{YI5 SE3 MIN5 JEUI6 OK3.}
+\zhline{你們要為紀念我⽽舉⾏這事。}
+\jyutline{NEI5 MUN4 YIU3 WAI6 GEI2 NIM6 NGO5 YI4 GEUI2 HANG4}
+\jyutline{JE5 SI6.}
+\zhline{\versicle 信德的奧蹟：}
+\jyutline{seun3 dak1 dik1 ou3 jik1:}
+\zhline{\response 基督，我們傳報您的聖死，我們歌頌您的復活，我們期待您光榮地來臨。}
+\jyutline{gei1 duk1, ngo5 mun4 chyun4 bou3 nei5 dik1 sing3 sei2, ngo5 mun4 go1 jung6 nei5 dik1 fuk6 wut6, ngo5 mun4 kei4 doi6 nei5 gwong1 wing4 dei6 loi4 lam4.}
+\latinheading{MÉMORES ÍGITUR}
+\rubricline{主祭舉起聖體及聖爵。}
+\zhline{上主，因此我們紀念基督的聖死與復活，向您奉獻⽣命之糧、救恩之杯，感謝您使我們得在您台前，侍奉您。}
+\latinheading{ET SÚPPLICES DEPRECÁMUR}
+\zhline{我們懇求您，使我們在分享基督的聖體聖⾎之後，因聖神合⽽為⼀。}
+\jyutline{ngo5 mun4 han2 kau4 nei5, sai2 ngo5 mun4 joi6 fan1 heung2 gei1 duk1 dik1 sing3 tai2 sing3 hyut3 ji1 hau6, yan1 sing3 san4 hap6 yi4 wai6 yat1.}
+\latinheading{RECORDÁRE DÓMINE}
+\zhline{上主，求您垂念普世的教會，我們的教宗良，我們的主教斯德望，以及全體教⼠，使他們在愛德中，⽇趨完善。}
+\jyutline{seung6 jyu2, kau4 nei5 seui4 nim6 pou2 sai3 dik1 gaau3 wui2, ngo5 mun4 dik1 gaau3 jung1 leung4, ngo5 mun4 dik1 jyu2 gaau3 si1 dak1 mong6, yi5 kap6 chyun4 tai2 gaau3 si2, sai2 ta1 mun4 joi6 oi3 dak1 jung1, yat6 cheui1 yun4 sin6.}
+\latinheading{MEMÉNTO ÉTIAM}
+\zhline{求您也垂念我們的弟兄姊妹，他們懷着復活的希望⽽安息；並求您垂念所有去世的⼈，使他們享⾒您聖容的光輝。}
+\jyutline{kau4 nei5 ya5 seui4 nim6 ngo5 mun4 dik1 dai6 hing1 ji2 mui6, ta1 mun4 waai4 jeuk3 fuk6 wut6 dik1 hei1 mong6 yi4 on1 sik1 ; bing6 kau4 nei5 seui4 nim6 so2 yau5 heui3 sai3 dik1 yan4, sai2 ta1 mun4 heung2 gin3 nei5 sing3 yung4 dik1 gwong1 fai1.}
+\latinheading{OMNIUM NOSTRUM}
+\zhline{求您垂憐我們眾⼈，使我們得與天主之母童貞榮福瑪利亞、聖母的淨配聖若瑟、諸聖宗徒，以及歷代孝愛您的全體聖⼈，共享永⽣；並使我們藉着您的聖⼦耶穌基督，讚美您、顯揚您。}
+\jyutline{kau4 nei5 seui4 lin4 ngo5 mun4 jung3 yan4, sai2 ngo5 mun4 dak1 yu5 tin1 jyu2 ji1 mou5 tung4 jing1 wing4 fuk1 ma5 lei6 a3, sing3 mou5 dik1 jing6 pui3 sing3 yeuk6 sat1, jyu1 sing3 jung1 tou4, yi5 kap6 lik6 doi6 haau3 oi3 nei5 dik1 chyun4 tai2 sing3 yan4, gung6 heung2 wing5 saang1; bing6 sai2 ngo5 mun4 jik6 jeuk3 nei5 dik1 sing3 ji2 ye4 sou1 gei1 duk1, jaan3 mei5 nei5, hin2 yeung2 nei5.}
+\zhline{\versicle 藉着基督，偕同基督，在基督內，⼀切崇敬和榮耀歸於您，全能的天主聖⽗，及與您同體的聖神，世世無窮。}
+\jyutline{jik6 jeuk3 gei1 duk1, gaai1 tung4 gei1 duk1, joi6 gei1 duk1 noi6, yat1 chai3 sung4 ging3 wo4 wing4 yiu6 gwai1 yu1 nei5, chyun4 nang4 dik1 tin1 jyu2 sing3 fu6, kap6 yu5 nei5 tung4 tai2 dik1 sing3 san4, sai3 sai3 mou4 kung4.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\zhheading{領主禮 RITUS COMMUNIONIS}
+\jyutline{LENG5 JYU2 LAI5}
+\rubricline{主祭合掌邀請全體誦念天主經；全體依禮儀姿勢同禱。}
+\zhline{\versicle 我們既遵從救主的訓⽰，又承受祂的教導，才敢說：}
+\jyutline{ngo5 mun4 gei3 jeun1 chung4 gau3 jyu2 dik1 fan3 si6, yau6 sing4 sau6 ta1 dik1 gaau3 dou6, choi4 gam2 syut3:}
+\latinheading{PATER NOSTER}
+\zhline{我們的天⽗，願祢的名受顯揚；願祢的國來臨；願祢的旨意奉⾏在⼈間，如同在天上。求祢今天賞給我們⽇⽤的⾷糧；求祢寬恕我們的罪過，如同我們寬恕別⼈⼀樣；不要讓我們陷於誘惑，但救我們免於凶惡。}
+\jyutline{ngo5 mun4 dik1 tin1 fu6, yun6 nei5 dik1 ming4sau6 hin2 yeung2; yun6 nei5 dik1 gwok3 loi4 lam4; yun6 nei5 dik1 ji2 yi3 fung6 hang4 joi6 yan4 gaan1, yu4 tung4 joi6 tin1 seung6. kau4 nei5 gam1 tin1 seung2 kap1 ngo5 mun4 yat6 yung6 dik1 sik6 leung4; kau4 nei5 fun1 syu3 ngo5 mun4 dik1 jeui6 gwo3, yu4 tung4 ngo5 mun4 fun1 syu3 bit6 yan4 yat1 yeung6; bat1 yiu3 yeung6 ngo5 mun4 ham6 yu1 yau5 waak6, daan6 gau3 ngo5 mun4 min5 yu1 hung1 ok3.}
+\zhline{\versicle 上主，我們期待着永⽣的幸福，和救主耶穌的來臨。求祢從⼀切災禍中，拯救我們，恩賜我們今世平安，使我們仰賴祢的仁慈，永久脫免罪惡，並在⼀切困擾中，獲得安全。}
+\jyutline{seung6 jyu2, ngo5 mun4 kei4 doi6 jeuk3 wing5 saang1/sang1 dik1 hang6 fuk1, wo4 gau3 jyu2 ye4 sou1 dik1 loi4 lam4. kau4 nei5 chung4 yat1 chai3 joi1 wo6 jung1, ching2 gau3 ngo5 mun4, yan1 chi3 ngo5 mun4 gam1 sai3 ping4 on1, sai2 ngo5 mun4 yeung5 laai6 nei5 dik1 yan4 chi4, wing5 gau2 tyut3 min5 jeui6 ok3, bing6 joi6 yat1 chai3 kwan3 yiu2 jung1, wok6 dak1 on1 chyun4.}
+\latinheading{QUIA TUUM EST REGNUM}
+\rubricline{主祭合掌誦念求平安禱文，然後全體以信友答句作答。}
+\zhline{天下萬國，普世權威，⼀切榮耀，永歸於祢。}
+\jyutline{tin1 ha6 maan6 gwok3, pou2 sai3 kyun4 wai1, yat1 chai3 wing4 yiu6, wing5 gwai1 yu1 nei5.}
+\zhline{\versicle 主耶穌基督，祢曾對宗徒們說：『我將平安留給你們，將我的平安賞給你們。』求祢不要看我們的罪過，但看祢教會的信德，並按照祢的聖意，使教會安定團結。祢是天主，永⽣永王。}
+\jyutline{jyu2 ye4 sou1 gei1 duk1, nei5 chang4 deui3 jung1 tou4 mun4 syut3:『ngo5 jeung1 ping4 on1 lau4 kap1 nei5 mun4, jeung1 ngo5 dik1 ping4 on1 seung2 kap1 nei5 mun4.』kau4 nei5 bat1 yiu3 hon1 ngo5 mun4 dik1 jeui6 gwo3, daan6 hon1 nei5 gaau3 wui2 dik1 seun3 dak1, bing6 on3 jiu3 nei5 dik1 sing3 yi3, sai2 gaau3 wui2 on1 ding6 tyun4 git3. nei5 si6 tin1 jyu2, wing5 sang1 wing5 wong4.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\zhline{\versicle 願主的平安常與你們同在。}
+\jyutline{yun6 jyu2 dik1 ping4 on1 seung4 yu5 nei5 mun4 tung4 joi6.}
+\zhline{\response 也與你的⼼靈同在。}
+\jyutline{ya5 yu5 nei5 dik1 sam1 ling4 tung4 joi6.}
+\zhline{\versicle 請⼤家互祝平安。}
+\jyutline{cheng2 daai6 ga1 wu6 juk1 ping4 on1.}
+\latinheading{AGNUS DEI}
+\rubricline{主祭擘開聖體，將一小塊放入聖爵；全體誦念或詠唱羔羊頌。}
+\zhline{除免世罪的天主羔⽺，求祢垂憐我們。}
+\jyutline{cheui4 min5 sai3 jeui6 dik1 tin1 jyu2 gou1 yeung4, kau4 nei5 seui4 lin4 ngo5 mun4.}
+\zhline{除免世罪的天主羔⽺，求祢垂憐我們。}
+\jyutline{cheui4 min5 sai3 jeui6 dik1 tin1 jyu2 gou1 yeung4, kau4 nei5 seui4 lin4 ngo5 mun4.}
+\zhline{除免世罪的天主羔⽺，求祢賜給我們平安。}
+\jyutline{cheui4 min5 sai3 jeui6 dik1 tin1 jyu2 gou1 yeung4, kau4 nei5 chi3 kap1 ngo5 mun4 ping4 on1.}
+\latinheading{HÆC COMMÍXTIO}
+\rubricline{主祭把一小塊聖體放入聖爵時，私下誦念以下祈禱。}
+\zhline{願我們的主耶穌基督聖體聖⾎的攙合，使領受的⼈，獲得永⽣。}
+\jyutline{yun6 ngo5 mun4 dik1 jyu2 ye4 sou1 gei1 duk1 sing3 tai2 sing3 hyut3 dik1 chaam1 hap6, sai2 leng5 sau6 dik1 yan4, wok6 dak1 wing5 sang1.}
+\latinheading{DÓMINE IESU CHRISTE}
+\rubricline{主祭合掌，私下誦念以下領聖體前的祈禱。}
+\zhline{主耶穌基督，永⽣天主之⼦，祢遵照聖⽗的旨意，在聖神合作下，藉祢的死亡，使世界獲得⽣命；因祢的聖體聖⾎，救我脫免⼀切罪惡和災禍，使我常遵守祢的誡命，永不離開祢。}
+\jyutline{jyu2 ye4 sou1 gei1 duk1, wing5 saang1/sang1 tin1 jyu2 ji1 ji2, nei5 jeun1 jiu3 sing3 fu6 dik1 ji2 yi3, joi6 sing3 san4 hap6 jok3 ha6, jik6 nei5 dik1 sei2 mong4, sai2 sai3 gaai3 wok6 dak1 sang1 ming6 ; yan1 nei5 dik1 sing3 tai2 sing3 hyut3, gau3 ngo5 tyut3 min5 yat1 chai3 jeui6 ok3 wo4 joi1 wo6, sai2 ngo5 seung4 jeun1 sau2 nei5 dik1 gaai3 meng6, wing5 bat1 lei4 hoi1 nei5.}
+\rubricline{主祭跪拜，取起聖體並稍稍舉起，轉向信友邀請領聖體。}
+\zhline{\versicle 請看天主的羔⽺；請看除免世罪者。蒙召來赴羔⽺婚宴的⼈，是有福的。}
+\jyutline{cheng2 hon1 tin1 jyu2 dik1 gou1 yeung4 ; cheng2 hon1 cheui4 min5 sai3 jeui6 je2. mung4 jiu6 loi4 fu6 gou1 yeung4 fan1 yin3 dik1 yan4, si6 yau5 fuk1 dik1.}
+\zhline{\response 主，我當不起祢到我⼼裏來，只要祢說⼀句話，我的靈魂就會痊癒。}
+\jyutline{jyu2, ngo5 dong3 bat1 hei2 nei5 dou3 ngo5 sam1 leui5 loi4, ji2 yiu3 nei5 syut3 yat1 geui3 wa6, ngo5 dik1 ling4 wan4 jau6 wui5 chyun4 yu6.}
+\latinheading{CORPUS CHRISTI CUSTÓDIAT}
+\rubricline{主祭領受聖體時，私下誦念以下祈禱，然後恭敬地領受聖體。}
+\zhline{願基督的聖體，護祐我得到永⽣。}
+\jyutline{yun6 gei1 duk1 dik1 sing3 tai2, wu6 yau6 ngo5 dak1 dou2 wing5 sang1.}
+\latinheading{SANGUIS CHRISTI CUSTÓDIAT}
+\rubricline{主祭領受聖血時，私下誦念以下祈禱，然後恭敬地領受聖血。}
+\zhline{願基督的聖⾎，護祐我得到永⽣。}
+\jyutline{yun6 gei1 duk1 dik1 sing3 hyut3, wu6 yau6 ngo5 dak1 dou2 wing5 sang1.}
+\rubricline{主祭領受聖血後，向領聖體者逐一展示聖體；領聖體者以「亞孟」作答，然後領受聖體。}
+\latinheading{QUOD ORE SÚMPSIMUS}
+\rubricline{分送聖體完畢後，主祭或輔禮人員整理祭盤及聖爵；主祭私下誦念以下祈禱。}
+\zhline{願我們⽤⼜所領受的，能以純潔的⼼靈持守；並願這時間性的恩賜，成為我們永恆的治癒。}
+\jyutline{yun6 ngo5 mun4 yung6 hau2 so2 leng5 sau6 dik1, nang4 yi5 seun4 git3 dik1 sam1 ling4 chi4 sau2; bing6 yun6 je5 si4 gaan3 sing3 dik1 yan1 chi3, sing4 wai4 ngo5 mun4 wing5 hang4 dik1 ji6 yu6.}
+\rubricline{隨後可靜默或詠唱讚美歌。主祭邀請眾人祈禱，全體默禱片刻；主祭再誦念領聖體後經。}
+\zhline{\versicle 請眾同禱。}
+\jyutline{cheng2 jung3 tung4 tou2.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\zhheading{禮成式 RITUS CONCLUSIONIS}
+\jyutline{LAI5 SING4 SIK1}
+\rubricline{主祭向信友致候；如有需要，祝福信友，然後遣散。主教主祭時按主教禮儀祝福。}
+\zhline{\versicle 願主與你們同在。}
+\jyutline{yun6 jyu2 yu5 nei5 mun4 tung4 joi6.}
+\zhline{\response 也與你的⼼靈同在。}
+\jyutline{ya5 yu5 nei5 dik1 sam1 ling4 tung4 joi6.}
+\zhline{\versicle 願全能的天主，聖⽗ \redcross{} 、聖⼦、聖神降福你們。}
+\jyutline{yun6 chyun4 nang4 dik1 tin1 jyu2, sing3 fu6, sing3 ji2, sing3 san4 gong3 fuk1 nei5 mun4.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\zhline{\versicle 彌撒禮成。}
+\jyutline{nei4 saat3 lai5 sing4.}
+\zhline{\response 感謝天主。}
+\jyutline{gam2 je6 tin1 jyu2.}
+\zhline{並並得與天主之母童貞榮福瑪利亞、聖母的淨配聖若瑟、諸聖宗徒，以及歷代孝愛您的全體聖⼈，共享永⽣；並使我們藉着您的聖⼦耶穌基督，讚美您、顯揚您。}
+\jyutline{kau4 nei5 seui4 lin4 ngo5 mun4 jung3 yan4, sai2 ngo5 mun4 dak1 yu5 tin1 jyu2 ji1 mou5 tung4 jing1 wing4 fuk1 ma5 lei6 a3, sing3 mou5 dik1 jing6 pui3 sing3 yeuk6 sat1, jyu1 sing3 jung1 tou4, yi5 kap6 lik6 doi6 haau3 oi3 nei5 dik1 chyun4 tai2 sing3 yan4, gung6 heung2 wing5 saang1; bing6 sai2 ngo5 mun4 jik6 jeuk3 nei5 dik1 sing3 ji2 ye4 sou1 gei1 duk1, jaan3 mei5 nei5, hin2 yeung2 nei5.}
+\zhline{\versicle 藉着基督，偕同基督，在基督內，⼀切崇敬和榮耀歸於您，全能的天主聖⽗，及與您同體的聖神，世世無窮。}
+\jyutline{jik6 jeuk3 gei1 duk1, gaai1 tung4 gei1 duk1, joi6 gei1 duk1 noi6, yat1 chai3 sung4 ging3 wo4 wing4 yiu6 gwai1 yu1 nei5, chyun4 nang4 dik1 tin1 jyu2 sing3 fu6, kap6 yu5 nei5 tung4 tai2 dik1 sing3 san4, sai3 sai3 mou4 kung4.}
+\zhline{\response 亞孟。}
+\jyutline{a3 maang6.}
+\end{document}
