@@ -1,0 +1,22 @@
+{
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk with XeLaTeX",
+      "command": "latexmk",
+      "args": [
+        "-pdfxe",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk with XeLaTeX",
+      "tools": ["latexmk with XeLaTeX"]
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "first"
+}

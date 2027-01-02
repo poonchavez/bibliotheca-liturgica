@@ -27,7 +27,7 @@ Replace `english` with `latin` or `chinese` for the other editions. The English 
 The Latin Novus Ordo Mass source and its `liturg` and Babel Latin support files are in `liturgia/sancta-missa/novus-ordo/novus-ordo-latin/`. Build it from the repository root with:
 
 ```sh
-xelatex liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.tex
+latexmk liturgia/sancta-missa/novus-ordo/novus-ordo-latin/novus-ordo-latin.tex
 ```
 
-Copy the generated PDF to `documents/sancta-missa/novus-ordo/novus-ordo-latin.pdf` for publication. The shared `lettrine` package remains in `texmf/tex/latex/lettrine/`.
+The repository's `.latexmkrc` builds with XeLaTeX and automatically copies the PDF to `documents/sancta-missa/novus-ordo/novus-ordo-latin.pdf` after a successful build of this source. Use `latexmk` (or the editor's `latexmk` build recipe) so the website copy updates; a direct `xelatex` command does not run the post-build hook. The shared `lettrine` package remains in `texmf/tex/latex/lettrine/`.
