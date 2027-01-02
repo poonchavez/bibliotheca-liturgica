@@ -10,7 +10,7 @@ Explore liturgical books and sacramental texts, typeset with LaTeX and available
 ### Order of Holy Mass
 
 - [Ordo Missæ -- Novus Ordo]({{ '/documents/sancta-missa/novus-ordo/novus-ordo-latin.pdf' | relative_url }}){:target="_blank" rel="noopener"}
-- [彌撒常用經文（粵語繁體中文及粵拼羅馬化）]({{ '/documents/sancta-missa/novus-ordo/novus-ordo-cantonese-romanization.pdf' | relative_url }}){:target="_blank" rel="noopener"}
+- [<span lang="zh-Hant" class="chinese-title">彌撒常用經文（粵語繁體中文及粵拼羅馬化）</span>]({{ '/documents/sancta-missa/novus-ordo/novus-ordo-cantonese-romanization.pdf' | relative_url }}){:target="_blank" rel="noopener"}
 
 ### Benediction of the Blessed Sacrament
 
